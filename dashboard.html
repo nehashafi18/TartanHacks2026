@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parent & Doctor Dashboard - Surgery Hero</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dashboard-page">
+    <div class="nav-bar">
+        <a href="index.html" class="nav-link">🏠 Home</a>
+        <div class="nav-title">Parent & Medical Staff Dashboard</div>
+    </div>
+
+    <div class="container dashboard-container">
+        <div class="dashboard-header">
+            <h1>📊 Patient Preparation Dashboard</h1>
+            <div class="patient-selector">
+                <label>Select Patient:</label>
+                <select id="patientSelect" onchange="loadPatientData()">
+                    <option value="demo">Demo Patient - Alex (Age 8)</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+            <!-- Readiness Score -->
+            <div class="dashboard-card highlight-card">
+                <h3>🎯 Overall Readiness Score</h3>
+                <div class="readiness-meter">
+                    <div class="meter-circle">
+                        <svg width="200" height="200">
+                            <circle cx="100" cy="100" r="80" fill="none" stroke="#e0e0e0" stroke-width="20"/>
+                            <circle id="readinessCircle" cx="100" cy="100" r="80" fill="none" stroke="#4CAF50"
+                                    stroke-width="20" stroke-dasharray="502" stroke-dashoffset="125"
+                                    transform="rotate(-90 100 100)"/>
+                        </svg>
+                        <div class="meter-text">
+                            <span class="meter-score" id="readinessScore">75</span>
+                            <span class="meter-label">Ready</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="readiness-breakdown">
+                    <div class="breakdown-item">
+                        <span class="breakdown-label">Knowledge</span>
+                        <div class="mini-bar">
+                            <div class="mini-bar-fill" style="width: 80%"></div>
+                        </div>
+                        <span>80%</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span class="breakdown-label">Emotional</span>
+                        <div class="mini-bar">
+                            <div class="mini-bar-fill" style="width: 65%"></div>
+                        </div>
+                        <span>65%</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span class="breakdown-label">Engagement</span>
+                        <div class="mini-bar">
+                            <div class="mini-bar-fill" style="width: 90%"></div>
+                        </div>
+                        <span>90%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Anxiety Trends -->
+            <div class="dashboard-card">
+                <h3>📈 Anxiety Trends (7 Days)</h3>
+                <canvas id="anxietyChart" width="400" height="250"></canvas>
+                <div class="trend-insights">
+                    <div class="insight-tag positive">📉 Anxiety decreasing over time</div>
+                    <div class="insight-tag neutral">⚠️ Slight spike on Day 5 (addressed)</div>
+                </div>
+            </div>
+
+            <!-- Activity Summary -->
+            <div class="dashboard-card">
+                <h3>🎮 Activity Summary</h3>
+                <div class="activity-stats">
+                    <div class="stat-item">
+                        <div class="stat-icon">📖</div>
+                        <div class="stat-info">
+                            <span class="stat-value">12</span>
+                            <span class="stat-label">Story Chapters Completed</span>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon">🎮</div>
+                        <div class="stat-info">
+                            <span class="stat-value">24</span>
+                            <span class="stat-label">Games Played</span>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon">💭</div>
+                        <div class="stat-info">
+                            <span class="stat-value">18</span>
+                            <span class="stat-label">Mood Check-ins</span>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon">⏱️</div>
+                        <div class="stat-info">
+                            <span class="stat-value">3.5</span>
+                            <span class="stat-label">Hours Total Engagement</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Areas of Concern -->
+            <div class="dashboard-card alert-card">
+                <h3>⚠️ Areas Needing Attention</h3>
+                <div class="concerns-list">
+                    <div class="concern-item medium">
+                        <div class="concern-header">
+                            <span class="concern-icon">💉</span>
+                            <span class="concern-title">Needle Anxiety</span>
+                            <span class="severity-badge medium">Medium</span>
+                        </div>
+                        <p>Child expressed worry about IVs in 3 recent check-ins</p>
+                        <div class="concern-actions">
+                            <button class="action-btn" onclick="showRecommendation('needles')">View Recommendations</button>
+                        </div>
+                    </div>
+                    <div class="concern-item low">
+                        <div class="concern-header">
+                            <span class="concern-icon">👨‍👩‍👧</span>
+                            <span class="concern-title">Separation Concern</span>
+                            <span class="severity-badge low">Low</span>
+                        </div>
+                        <p>Mild concern about being away from parents during procedure</p>
+                        <div class="concern-actions">
+                            <button class="action-btn" onclick="showRecommendation('separation')">View Recommendations</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Knowledge Gaps -->
+            <div class="dashboard-card">
+                <h3>📚 Knowledge Assessment</h3>
+                <div class="knowledge-grid">
+                    <div class="knowledge-item complete">
+                        <span class="knowledge-icon">✅</span>
+                        <span>What happens before surgery</span>
+                    </div>
+                    <div class="knowledge-item complete">
+                        <span class="knowledge-icon">✅</span>
+                        <span>Anesthesia process</span>
+                    </div>
+                    <div class="knowledge-item complete">
+                        <span class="knowledge-icon">✅</span>
+                        <span>Hospital staff roles</span>
+                    </div>
+                    <div class="knowledge-item partial">
+                        <span class="knowledge-icon">⚠️</span>
+                        <span>Recovery expectations</span>
+                    </div>
+                    <div class="knowledge-item incomplete">
+                        <span class="knowledge-icon">❌</span>
+                        <span>Post-op pain management</span>
+                    </div>
+                    <div class="knowledge-item complete">
+                        <span class="knowledge-icon">✅</span>
+                        <span>What to bring to hospital</span>
+                    </div>
+                </div>
+                <button class="btn btn-secondary" onclick="generateReport()">Generate Focus Areas Report</button>
+            </div>
+
+            <!-- AI Insights -->
+            <div class="dashboard-card insights-card">
+                <h3>🤖 AI-Generated Insights</h3>
+                <div class="insights-list">
+                    <div class="insight-item">
+                        <span class="insight-icon">💡</span>
+                        <p><strong>Recommended Focus:</strong> Schedule additional discussion about IV placement. Child responds well to space-themed explanations.</p>
+                    </div>
+                    <div class="insight-item">
+                        <span class="insight-icon">🌟</span>
+                        <p><strong>Strength:</strong> Excellent engagement with breathing exercises. These skills will help during pre-op anxiety.</p>
+                    </div>
+                    <div class="insight-item">
+                        <span class="insight-icon">📅</span>
+                        <p><strong>Timing:</strong> Child shows best focus and receptiveness in morning sessions (8-11 AM).</p>
+                    </div>
+                    <div class="insight-item">
+                        <span class="insight-icon">👥</span>
+                        <p><strong>Support:</strong> Parent involvement in app activities correlates with lower anxiety scores.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recommended Actions -->
+            <div class="dashboard-card action-card">
+                <h3>✅ Recommended Next Steps</h3>
+                <div class="actions-list">
+                    <div class="action-item">
+                        <input type="checkbox" id="action1">
+                        <label for="action1">
+                            <strong>Complete "Recovery Room" story module</strong><br>
+                            <small>Helps address knowledge gap about post-op expectations</small>
+                        </label>
+                    </div>
+                    <div class="action-item">
+                        <input type="checkbox" id="action2">
+                        <label for="action2">
+                            <strong>Practice IV placement game</strong><br>
+                            <small>Interactive game to reduce needle anxiety</small>
+                        </label>
+                    </div>
+                    <div class="action-item">
+                        <input type="checkbox" id="action3">
+                        <label for="action3">
+                            <strong>Schedule pre-op visit with child life specialist</strong><br>
+                            <small>Recommended for children with medium-level concerns</small>
+                        </label>
+                    </div>
+                    <div class="action-item">
+                        <input type="checkbox" id="action4" checked>
+                        <label for="action4">
+                            <strong>Continue daily mood tracking</strong><br>
+                            <small>Maintaining good progress</small>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Parent Resources -->
+            <div class="dashboard-card">
+                <h3>📖 Resources for Parents</h3>
+                <div class="resources-list">
+                    <a href="#" class="resource-link">
+                        <span class="resource-icon">📄</span>
+                        <span>Pre-Surgery Checklist</span>
+                    </a>
+                    <a href="#" class="resource-link">
+                        <span class="resource-icon">🎥</span>
+                        <span>What to Expect: Surgery Day Video</span>
+                    </a>
+                    <a href="#" class="resource-link">
+                        <span class="resource-icon">💬</span>
+                        <span>Talking to Your Child About Surgery</span>
+                    </a>
+                    <a href="#" class="resource-link">
+                        <span class="resource-icon">📞</span>
+                        <span>24/7 Support Hotline</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="export-section">
+            <h3>📥 Export Reports</h3>
+            <div class="export-buttons">
+                <button class="btn btn-primary" onclick="exportReport('pdf')">📄 Download PDF Report</button>
+                <button class="btn btn-secondary" onclick="exportReport('share')">📧 Email to Medical Team</button>
+                <button class="btn btn-secondary" onclick="exportReport('print')">🖨️ Print Summary</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="openai-service.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>

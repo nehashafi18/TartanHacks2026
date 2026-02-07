@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>You Did It! - Surgery Hero</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles-kids.css">
+</head>
+<body style="background: linear-gradient(135deg, #FFE5EC, #FFF5E5);">
+    <div class="container" style="max-width: 800px; margin: 50px auto;">
+        <div style="background: white; border-radius: 30px; padding: 50px; text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,0.1);">
+            <div style="font-size: 6rem; animation: bounce 2s ease-in-out infinite;">🎉</div>
+
+            <h1 style="font-size: 3rem; color: #FF6B9D; margin: 20px 0;">
+                Amazing Job, Hero!
+            </h1>
+
+            <p style="font-size: 1.4rem; margin-bottom: 30px; color: #2C3E50;">
+                You completed your quest and learned so much!
+            </p>
+
+            <div style="background: linear-gradient(135deg, #FFE5EC, #E5F4FF); border-radius: 20px; padding: 30px; margin: 30px 0;">
+                <h2 style="font-size: 2rem; margin-bottom: 20px;">Now, how do you feel? 💭</h2>
+                <p style="font-size: 1.1rem; margin-bottom: 30px;">After learning all about your adventure...</p>
+
+                <div class="mood-options" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px;">
+                    <button class="mood-option" onclick="selectFeeling('excited')" style="padding: 25px; border-radius: 15px; border: 4px solid #E0E0E0; background: white; cursor: pointer; transition: all 0.3s;">
+                        <div style="font-size: 3.5rem;">🤩</div>
+                        <p style="font-weight: 700; margin-top: 10px; font-size: 0.9rem;">Excited!</p>
+                    </button>
+                    <button class="mood-option" onclick="selectFeeling('ready')" style="padding: 25px; border-radius: 15px; border: 4px solid #E0E0E0; background: white; cursor: pointer; transition: all 0.3s;">
+                        <div style="font-size: 3.5rem;">💪</div>
+                        <p style="font-weight: 700; margin-top: 10px; font-size: 0.9rem;">Ready!</p>
+                    </button>
+                    <button class="mood-option" onclick="selectFeeling('brave')" style="padding: 25px; border-radius: 15px; border: 4px solid #E0E0E0; background: white; cursor: pointer; transition: all 0.3s;">
+                        <div style="font-size: 3.5rem;">🦁</div>
+                        <p style="font-weight: 700; margin-top: 10px; font-size: 0.9rem;">Brave!</p>
+                    </button>
+                    <button class="mood-option" onclick="selectFeeling('better')" style="padding: 25px; border-radius: 15px; border: 4px solid #E0E0E0; background: white; cursor: pointer; transition: all 0.3s;">
+                        <div style="font-size: 3.5rem;">😌</div>
+                        <p style="font-weight: 700; margin-top: 10px; font-size: 0.9rem;">Better</p>
+                    </button>
+                    <button class="mood-option" onclick="selectFeeling('still-nervous')" style="padding: 25px; border-radius: 15px; border: 4px solid #E0E0E0; background: white; cursor: pointer; transition: all 0.3s;">
+                        <div style="font-size: 3.5rem;">😰</div>
+                        <p style="font-weight: 700; margin-top: 10px; font-size: 0.9rem;">Still Nervous</p>
+                    </button>
+                    <button class="mood-option" onclick="selectFeeling('confused')" style="padding: 25px; border-radius: 15px; border: 4px solid #E0E0E0; background: white; cursor: pointer; transition: all 0.3s;">
+                        <div style="font-size: 3.5rem;">🤷</div>
+                        <p style="font-weight: 700; margin-top: 10px; font-size: 0.9rem;">Confused</p>
+                    </button>
+                </div>
+            </div>
+
+            <p style="margin-top: 30px; color: #7F8C8D; font-size: 1rem;">
+                Your feelings help us understand what you need! 💙
+            </p>
+        </div>
+    </div>
+
+    <script>
+    function selectFeeling(feeling) {
+        // Save post-game feeling
+        const storage = JSON.parse(localStorage.getItem('surgeryHeroData')) || {
+            moodHistory: []
+        };
+
+        storage.moodHistory.push({
+            mood: feeling,
+            intensity: 5,
+            worries: [],
+            timestamp: new Date().toISOString(),
+            stage: 'post-game'
+        });
+
+        localStorage.setItem('surgeryHeroData', JSON.stringify(storage));
+
+        // Show completion message
+        setTimeout(() => {
+            alert('🎉 Great job completing your quest! You\'re ready for your medical adventure!');
+            window.location.href = 'index.html';
+        }, 500);
+    }
+
+    // Add hover effects
+    document.querySelectorAll('.mood-option').forEach(btn => {
+        btn.addEventListener('mouseenter', function() {
+            this.style.transform = 'scale(1.15) rotate(-2deg)';
+            this.style.borderColor = '#6BCF7F';
+            this.style.boxShadow = '0 10px 30px rgba(107, 207, 127, 0.4)';
+        });
+        btn.addEventListener('mouseleave', function() {
+            this.style.transform = 'scale(1)';
+            this.style.borderColor = '#E0E0E0';
+            this.style.boxShadow = 'none';
+        });
+    });
+    </script>
+</body>
+</html>

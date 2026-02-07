@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Your Hero - Surgery Hero</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="onboarding-container">
+            <h1>Create Your Hero! 🌟</h1>
+            <p class="subtitle">Tell us about yourself so we can create the perfect adventure</p>
+
+            <form id="onboardingForm" class="onboarding-form">
+                <div class="form-step active" data-step="1">
+                    <h2>What's your name, hero?</h2>
+                    <input type="text" id="childName" placeholder="Enter your name" required>
+                    <button type="button" class="btn btn-primary" onclick="nextStep()">Next →</button>
+                </div>
+
+                <div class="form-step" data-step="2">
+                    <h2>How old are you?</h2>
+                    <div class="age-selector">
+                        <button type="button" class="age-btn" data-age="5">5-7</button>
+                        <button type="button" class="age-btn" data-age="8">8-10</button>
+                        <button type="button" class="age-btn" data-age="11">11-13</button>
+                        <button type="button" class="age-btn" data-age="14">14+</button>
+                    </div>
+                    <input type="hidden" id="childAge" required>
+                    <button type="button" class="btn btn-secondary" onclick="prevStep()">← Back</button>
+                </div>
+
+                <div class="form-step" data-step="3">
+                    <h2>What kind of adventure are you going on?</h2>
+                    <select id="surgeryType" required>
+                        <option value="">Choose your quest...</option>
+                        <option value="tonsil">Tonsil/Adenoid Quest</option>
+                        <option value="appendix">Appendix Mission</option>
+                        <option value="dental">Dental Adventure</option>
+                        <option value="orthopedic">Bone Repair Journey</option>
+                        <option value="ear">Ear Tube Exploration</option>
+                        <option value="other">Other Medical Quest</option>
+                    </select>
+                    <button type="button" class="btn btn-primary" onclick="nextStep()">Next →</button>
+                    <button type="button" class="btn btn-secondary" onclick="prevStep()">← Back</button>
+                </div>
+
+                <div class="form-step" data-step="4">
+                    <h2>Pick your adventure theme! 🎨</h2>
+                    <div class="theme-selector">
+                        <div class="theme-card" data-theme="space">
+                            <div class="theme-icon">🚀</div>
+                            <h3>Space Explorer</h3>
+                        </div>
+                        <div class="theme-card" data-theme="ocean">
+                            <div class="theme-icon">🌊</div>
+                            <h3>Ocean Adventure</h3>
+                        </div>
+                        <div class="theme-card" data-theme="superhero">
+                            <div class="theme-icon">🦸</div>
+                            <h3>Superhero</h3>
+                        </div>
+                        <div class="theme-card" data-theme="safari">
+                            <div class="theme-icon">🦁</div>
+                            <h3>Safari Quest</h3>
+                        </div>
+                        <div class="theme-card" data-theme="fantasy">
+                            <div class="theme-icon">🏰</div>
+                            <h3>Fantasy Kingdom</h3>
+                        </div>
+                        <div class="theme-card" data-theme="dinosaur">
+                            <div class="theme-icon">🦕</div>
+                            <h3>Dino Discovery</h3>
+                        </div>
+                    </div>
+                    <input type="hidden" id="theme" required>
+                    <button type="button" class="btn btn-secondary" onclick="prevStep()">← Back</button>
+                </div>
+
+                <div class="form-step" data-step="5">
+                    <h2>Ready for Your Adventure? 🚀</h2>
+                    <p style="font-size: 1.2rem; margin: 30px 0; color: #2C3E50;">We're going to take you on an amazing journey!</p>
+                    <input type="hidden" id="initialMood" value="ready">
+                    <button type="submit" class="btn btn-primary btn-large" style="font-size: 2rem; padding: 30px 60px;">Let's Go! 🎮</button>
+                    <button type="button" class="btn btn-secondary" onclick="prevStep()">← Back</button>
+                </div>
+            </form>
+
+            <div class="progress-dots">
+                <span class="dot active"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    // Initialize storage inline to avoid dependency issues
+    if (!localStorage.getItem('surgeryHeroData')) {
+        localStorage.setItem('surgeryHeroData', JSON.stringify({
+            users: [],
+            currentUser: null,
+            moodHistory: [],
+            gameProgress: {},
+            storyProgress: {}
+        }));
+    }
+    </script>
+    <script src="app.js"></script>
+</body>
+</html>

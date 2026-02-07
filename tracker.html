@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feelings Tracker - Surgery Hero</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="nav-bar">
+        <a href="index.html" class="nav-link">🏠 Home</a>
+        <a href="adventure.html" class="nav-link">📖 Story</a>
+        <a href="games.html" class="nav-link">🎮 Games</a>
+    </div>
+
+    <div class="container tracker-container">
+        <h1>💭 How Are You Feeling?</h1>
+        <p class="subtitle">It's okay to have all kinds of feelings. Let's talk about them!</p>
+
+        <div class="current-mood-section">
+            <h2>Right now, I feel...</h2>
+            <div class="mood-options">
+                <button class="mood-option" data-mood="happy" onclick="selectMood('happy')">
+                    <div class="mood-emoji">😊</div>
+                    <p>Happy & Excited</p>
+                </button>
+                <button class="mood-option" data-mood="calm" onclick="selectMood('calm')">
+                    <div class="mood-emoji">😌</div>
+                    <p>Calm & Peaceful</p>
+                </button>
+                <button class="mood-option" data-mood="curious" onclick="selectMood('curious')">
+                    <div class="mood-emoji">🤔</div>
+                    <p>Curious</p>
+                </button>
+                <button class="mood-option" data-mood="nervous" onclick="selectMood('nervous')">
+                    <div class="mood-emoji">😰</div>
+                    <p>A bit Nervous</p>
+                </button>
+                <button class="mood-option" data-mood="worried" onclick="selectMood('worried')">
+                    <div class="mood-emoji">😟</div>
+                    <p>Worried</p>
+                </button>
+                <button class="mood-option" data-mood="scared" onclick="selectMood('scared')">
+                    <div class="mood-emoji">😨</div>
+                    <p>Scared</p>
+                </button>
+            </div>
+        </div>
+
+        <div id="followUpSection" class="follow-up-section" style="display: none;">
+            <h3 id="followUpQuestion">Tell me more...</h3>
+            <div class="feeling-intensity">
+                <label>How strong is this feeling?</label>
+                <input type="range" id="intensitySlider" min="1" max="10" value="5">
+                <div class="intensity-labels">
+                    <span>A little</span>
+                    <span>Very much</span>
+                </div>
+            </div>
+
+            <div class="worry-areas" id="worryAreas" style="display: none;">
+                <h4>What worries you most?</h4>
+                <div class="worry-options">
+                    <label class="checkbox-option">
+                        <input type="checkbox" value="pain"> The pain
+                    </label>
+                    <label class="checkbox-option">
+                        <input type="checkbox" value="unknown"> Not knowing what will happen
+                    </label>
+                    <label class="checkbox-option">
+                        <input type="checkbox" value="needles"> Needles or IVs
+                    </label>
+                    <label class="checkbox-option">
+                        <input type="checkbox" value="mask"> The anesthesia mask
+                    </label>
+                    <label class="checkbox-option">
+                        <input type="checkbox" value="alone"> Being away from family
+                    </label>
+                    <label class="checkbox-option">
+                        <input type="checkbox" value="recovery"> Recovery time
+                    </label>
+                </div>
+            </div>
+
+            <button class="btn btn-primary" onclick="saveMood()">Save My Feelings</button>
+        </div>
+
+        <div class="mood-history-section">
+            <h2>📊 Your Feeling Journey</h2>
+            <div class="chart-container">
+                <canvas id="moodChart"></canvas>
+            </div>
+            <p class="chart-insight" id="chartInsight">
+                Track your feelings over time to see your progress!
+            </p>
+        </div>
+
+        <div class="coping-strategies">
+            <h2>🌟 When You Need Help Feeling Better</h2>
+            <div class="strategies-grid">
+                <div class="strategy-card" onclick="practiceStrategy('breathing')">
+                    <div class="strategy-icon">🧘</div>
+                    <h4>Calm Breathing</h4>
+                    <p>Take deep breaths to feel peaceful</p>
+                </div>
+                <div class="strategy-card" onclick="practiceStrategy('visualization')">
+                    <div class="strategy-icon">🌈</div>
+                    <h4>Happy Place</h4>
+                    <p>Imagine your favorite place</p>
+                </div>
+                <div class="strategy-card" onclick="practiceStrategy('affirmation')">
+                    <div class="strategy-icon">💪</div>
+                    <h4>Power Words</h4>
+                    <p>Say brave things to yourself</p>
+                </div>
+                <div class="strategy-card" onclick="practiceStrategy('distraction')">
+                    <div class="strategy-icon">🎮</div>
+                    <h4>Fun Games</h4>
+                    <p>Play a game to feel better</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="talk-section">
+            <div class="talk-card">
+                <h3>💬 Want to Talk?</h3>
+                <p>Remember, you can always talk to:</p>
+                <ul>
+                    <li>👨‍👩‍👧 Your parents or family</li>
+                    <li>👨‍⚕️ Your doctor or nurse</li>
+                    <li>👩‍🏫 A trusted adult</li>
+                </ul>
+                <button class="btn btn-secondary" onclick="alertParent()">Alert Parent/Guardian</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="openai-service.js"></script>
+    <script src="tracker.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Adventure - Surgery Hero</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles-kids.css">
+    <style>
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="adventure-page">
+    <div class="nav-bar">
+        <a href="index.html" class="nav-link">🏠 Home</a>
+        <div class="nav-progress">
+            <span id="adventureProgress">Quest 1/5</span>
+        </div>
+    </div>
+
+    <div class="container adventure-container">
+        <div class="story-panel">
+            <div class="character-avatar" id="characterAvatar">
+                <div class="avatar-image">🦸</div>
+                <div class="avatar-name" id="avatarName">Hero</div>
+            </div>
+
+            <div class="story-content">
+                <h2 id="chapterTitle">Your Journey Begins...</h2>
+                <div id="storyText" class="story-text">
+                    Loading your personalized adventure...
+                </div>
+
+                <div class="story-image" id="storyImage">
+                    <!-- Animated illustrations will appear here -->
+                </div>
+
+                <!-- Interactive Activity Section -->
+                <div id="interactiveActivity" class="interactive-activity" style="display: none;">
+                    <h3 id="activityTitle">🎮 Let's Practice!</h3>
+                    <div id="activityContent"></div>
+                </div>
+
+                <div class="story-choices" id="storyChoices">
+                    <!-- Interactive choices will appear here -->
+                </div>
+
+                <div class="story-navigation">
+                    <button class="btn btn-secondary" id="prevChapter" style="display: none;">← Back</button>
+                    <button class="btn btn-primary" id="nextChapter">Continue Adventure! 🚀</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-sidebar">
+            <div class="info-card">
+                <h3>🎯 Quest Progress</h3>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="questProgress" style="width: 20%"></div>
+                </div>
+                <p class="progress-text" id="progressText">Just starting!</p>
+            </div>
+
+            <div class="info-card">
+                <h3>⭐ Skills Unlocked</h3>
+                <div class="skills-list" id="skillsList">
+                    <div class="skill-badge locked">🧘 Calm Breathing</div>
+                    <div class="skill-badge locked">💪 Bravery Power</div>
+                    <div class="skill-badge locked">🎯 Focus Mode</div>
+                    <div class="skill-badge locked">❤️ Healing Energy</div>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h3>📚 What I've Learned</h3>
+                <ul class="learning-list" id="learningList">
+                    <li>Starting my adventure...</li>
+                </ul>
+            </div>
+
+            <div class="quick-check-in">
+                <h4>Quick Feeling Check 💭</h4>
+                <div class="emoji-selector">
+                    <button class="emoji-btn" data-feeling="great">😊</button>
+                    <button class="emoji-btn" data-feeling="okay">😐</button>
+                    <button class="emoji-btn" data-feeling="nervous">😰</button>
+                    <button class="emoji-btn" data-feeling="scared">😟</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+    <script src="openai-service.js"></script>
+    <script src="adventure.js"></script>
+</body>
+</html>

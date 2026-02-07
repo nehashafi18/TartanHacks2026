@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surgery Hero - Your Adventure Awaits!</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles-kids.css">
+</head>
+<body class="landing-page">
+    <div class="stars"></div>
+    <div class="container landing-container">
+        <div class="hero-section">
+            <h1 class="title-animated">🦸 Surgery Hero 🦸</h1>
+            <p class="subtitle">Turn your medical journey into an epic adventure!</p>
+
+            <div class="hero-cards">
+                <div class="hero-card">
+                    <div class="card-icon">🌟</div>
+                    <h3>Your Story</h3>
+                    <p>Become the hero of your own personalized adventure</p>
+                </div>
+                <div class="hero-card">
+                    <div class="card-icon">🎮</div>
+                    <h3>Fun Games</h3>
+                    <p>Learn superpowers like calm breathing and bravery</p>
+                </div>
+                <div class="hero-card">
+                    <div class="card-icon">❤️</div>
+                    <h3>Feel Safe</h3>
+                    <p>Understand every step of your hospital adventure</p>
+                </div>
+            </div>
+
+            <div class="cta-buttons">
+                <a href="onboarding.html" class="btn btn-primary btn-large">
+                    ✨ Start Your Adventure! ✨
+                </a>
+                <a href="dashboard.html" class="btn btn-secondary btn-large">
+                    👨‍⚕️ Parent/Doctor View
+                </a>
+            </div>
+
+            <div class="features-preview">
+                <div class="feature-badge">✨ AI-Powered Stories</div>
+                <div class="feature-badge">🎯 Emotion Tracking</div>
+                <div class="feature-badge">🏆 Interactive Games</div>
+                <div class="feature-badge">📊 Progress Reports</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add animated stars background
+        const starsContainer = document.querySelector('.stars');
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            starsContainer.appendChild(star);
+        }
+    </script>
+</body>
+</html>

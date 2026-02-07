@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How Are You Feeling? - Surgery Hero</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles-kids.css">
+</head>
+<body>
+    <div class="container" style="max-width: 800px; margin: 50px auto;">
+        <div style="background: white; border-radius: 30px; padding: 50px; text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,0.1);">
+            <h1 style="font-size: 2.5rem; color: #FF6B9D; margin-bottom: 20px;">
+                Before We Start... 💭
+            </h1>
+            <p style="font-size: 1.3rem; margin-bottom: 40px;">
+                How are you feeling right now?
+            </p>
+
+            <div class="mood-options" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 40px 0;">
+                <button class="mood-option" onclick="selectFeeling('okay')" style="padding: 30px; border-radius: 20px; border: 4px solid #E0E0E0; background: white; cursor: pointer; transition: all 0.3s;">
+                    <div style="font-size: 4rem;">😐</div>
+                    <p style="font-weight: 700; margin-top: 10px;">Okay</p>
+                </button>
+                <button class="mood-option" onclick="selectFeeling('curious')" style="padding: 30px; border-radius: 20px; border: 4px solid #E0E0E0; background: white; cursor: pointer; transition: all 0.3s;">
+                    <div style="font-size: 4rem;">🤔</div>
+                    <p style="font-weight: 700; margin-top: 10px;">Curious</p>
+                </button>
+                <button class="mood-option" onclick="selectFeeling('nervous')" style="padding: 30px; border-radius: 20px; border: 4px solid #E0E0E0; background: white; cursor: pointer; transition: all 0.3s;">
+                    <div style="font-size: 4rem;">😰</div>
+                    <p style="font-weight: 700; margin-top: 10px;">Nervous</p>
+                </button>
+                <button class="mood-option" onclick="selectFeeling('worried')" style="padding: 30px; border-radius: 20px; border: 4px solid #E0E0E0; background: white; cursor: pointer; transition: all 0.3s;">
+                    <div style="font-size: 4rem;">😟</div>
+                    <p style="font-weight: 700; margin-top: 10px;">Worried</p>
+                </button>
+                <button class="mood-option" onclick="selectFeeling('scared')" style="padding: 30px; border-radius: 20px; border: 4px solid #E0E0E0; background: white; cursor: pointer; transition: all 0.3s;">
+                    <div style="font-size: 4rem;">😨</div>
+                    <p style="font-weight: 700; margin-top: 10px;">Scared</p>
+                </button>
+                <button class="mood-option" onclick="selectFeeling('unsure')" style="padding: 30px; border-radius: 20px; border: 4px solid #E0E0E0; background: white; cursor: pointer; transition: all 0.3s;">
+                    <div style="font-size: 4rem;">😕</div>
+                    <p style="font-weight: 700; margin-top: 10px;">Unsure</p>
+                </button>
+            </div>
+
+            <p style="margin-top: 30px; color: #7F8C8D; font-size: 1.1rem;">
+                It's okay to feel any way! We're here to help. 💙
+            </p>
+        </div>
+    </div>
+
+    <script>
+    function selectFeeling(feeling) {
+        // Save initial feeling
+        const storage = JSON.parse(localStorage.getItem('surgeryHeroData')) || {
+            moodHistory: []
+        };
+
+        storage.moodHistory.push({
+            mood: feeling,
+            intensity: 5,
+            worries: [],
+            timestamp: new Date().toISOString(),
+            stage: 'pre-game'
+        });
+
+        localStorage.setItem('surgeryHeroData', JSON.stringify(storage));
+
+        // Go straight to story - NO DELAY
+        window.location.href = 'story-final.html';
+    }
+
+    // Add hover effects
+    document.querySelectorAll('.mood-option').forEach(btn => {
+        btn.addEventListener('mouseenter', function() {
+            this.style.transform = 'scale(1.1) rotate(2deg)';
+            this.style.borderColor = '#FF6B9D';
+            this.style.boxShadow = '0 10px 30px rgba(255, 107, 157, 0.3)';
+        });
+        btn.addEventListener('mouseleave', function() {
+            this.style.transform = 'scale(1)';
+            this.style.borderColor = '#E0E0E0';
+            this.style.boxShadow = 'none';
+        });
+    });
+    </script>
+</body>
+</html>

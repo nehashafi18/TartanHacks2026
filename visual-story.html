@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visual Story - Surgery Hero</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background: linear-gradient(135deg, #FFE5EC, #E5F4FF);
+            font-family: 'Comic Sans MS', cursive;
+        }
+
+        .comic-panel {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .comic-panel.active {
+            opacity: 1;
+        }
+
+        .mega-emoji {
+            font-size: 25rem;
+            animation: bounce 2s ease-in-out infinite;
+            cursor: pointer;
+            filter: drop-shadow(0 20px 40px rgba(0,0,0,0.3));
+            transition: transform 0.3s;
+        }
+
+        .mega-emoji:hover {
+            transform: scale(1.2) rotate(15deg);
+        }
+
+        .emoji-scene {
+            display: flex;
+            gap: 40px;
+            margin: 60px 0;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .scene-emoji {
+            font-size: 12rem;
+            animation: float 3s ease-in-out infinite;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .scene-emoji:hover {
+            transform: scale(1.3);
+            filter: brightness(1.2);
+        }
+
+        .tiny-text {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #FF6B9D;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 3px 3px 0 rgba(0,0,0,0.1);
+            margin: 30px 0;
+        }
+
+        .tap-next {
+            position: fixed;
+            bottom: 50px;
+            right: 50px;
+            font-size: 8rem;
+            animation: bounce 1s ease-in-out infinite;
+            cursor: pointer;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3));
+        }
+
+        .character-float {
+            position: fixed;
+            bottom: 50px;
+            left: 50px;
+            font-size: 10rem;
+            animation: float 3s ease-in-out infinite;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3));
+        }
+
+        .animated-sequence {
+            display: flex;
+            gap: 80px;
+            align-items: center;
+            justify-content: center;
+            margin: 40px 0;
+        }
+
+        .sequence-item {
+            font-size: 10rem;
+            animation: fadeIn 1s forwards;
+            opacity: 0;
+        }
+
+        .sequence-item:nth-child(1) { animation-delay: 0s; }
+        .sequence-item:nth-child(2) { animation-delay: 0.5s; }
+        .sequence-item:nth-child(3) { animation-delay: 1s; }
+        .sequence-item:nth-child(4) { animation-delay: 1.5s; }
+        .sequence-item:nth-child(5) { animation-delay: 2s; }
+
+        .story-arrow {
+            font-size: 8rem;
+            color: #FFD93D;
+            animation: slideRight 1s ease-in-out infinite;
+        }
+
+        @keyframes slideRight {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(30px); }
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-30px); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-20px) scale(1.1); }
+        }
+
+        .action-zone {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin: 60px 100px;
+            max-width: 1200px;
+        }
+
+        .action-item {
+            background: white;
+            border-radius: 40px;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 6px solid transparent;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+        }
+
+        .action-item:hover {
+            transform: scale(1.15) rotate(-5deg);
+            border-color: #FF6B9D;
+            box-shadow: 0 20px 60px rgba(255,107,157,0.4);
+        }
+
+        .action-item.collected {
+            background: linear-gradient(135deg, #6BCF7F, #4CAF50);
+            border-color: #4CAF50;
+        }
+
+        .action-emoji {
+            font-size: 8rem;
+            margin-bottom: 20px;
+        }
+
+        .progress-bar-visual {
+            position: fixed;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+        }
+
+        .progress-circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            border: 4px solid #E0E0E0;
+            transition: all 0.3s;
+        }
+
+        .progress-circle.done {
+            background: #6BCF7F;
+            border-color: #4CAF50;
+            transform: scale(1.2);
+        }
+
+        .progress-circle.current {
+            background: #FFD93D;
+            border-color: #FF6B9D;
+            animation: pulse 1s ease-in-out infinite;
+            transform: scale(1.3);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1.3); }
+            50% { transform: scale(1.5); }
+        }
+    </style>
+</head>
+<body>
+    <div class="character-float" id="heroChar">🦸</div>
+    <div class="progress-bar-visual" id="progressBar"></div>
+
+    <!-- Story panels will be inserted here -->
+    <div id="storyContainer"></div>
+
+    <div class="tap-next" onclick="nextPanel()" id="tapNext">👉</div>
+
+    <script src="app.js"></script>
+    <script>
+        const user = getCurrentUser() || { name: 'Hero', theme: 'space', surgeryType: 'tonsil' };
+        let currentPanel = 0;
+
+        // PLOT-BASED STORIES BY THEME (Almost no text!)
+        const stories = {
+            space: {
+                title: '🚀',
+                panels: [
+                    {
+                        emojis: ['🚀', '⭐', '🌍'],
+                        text: user.name + ' the Space Explorer',
+                        type: 'intro'
+                    },
+                    {
+                        emojis: ['🚀', '⚠️', '🔧'],
+                        text: 'Ship Needs Upgrade!',
+                        type: 'problem'
+                    },
+                    {
+                        emojis: ['🛸', '→', '🏥'],
+                        text: 'To Space Station!',
+                        type: 'journey'
+                    },
+                    {
+                        emojis: ['👨‍🚀', '👩‍🚀', '🧑‍🚀'],
+                        text: 'Meet the Crew!',
+                        type: 'team',
+                        tapEmojis: true
+                    },
+                    {
+                        sequence: ['🚀', '→', '🔧', '→', '✨'],
+                        text: 'Upgrading Ship...',
+                        type: 'action'
+                    },
+                    {
+                        emojis: ['😴', '💭', '✨'],
+                        text: 'Rest Time',
+                        type: 'sleep'
+                    },
+                    {
+                        emojis: ['🚀', '✨', '💪'],
+                        text: user.name + ' is Ready!',
+                        type: 'victory'
+                    }
+                ]
+            },
+            superhero: {
+                title: '🦸',
+                panels: [
+                    {
+                        emojis: ['🦸', '🌆', '⭐'],
+                        text: user.name + ' the Hero',
+                        type: 'intro'
+                    },
+                    {
+                        emojis: ['🦸', '💥', '🔋'],
+                        text: 'Need Power Boost!',
+                        type: 'problem'
+                    },
+                    {
+                        emojis: ['🦸', '→', '🏢'],
+                        text: 'To Hero HQ!',
+                        type: 'journey'
+                    },
+                    {
+                        emojis: ['🦸‍♂️', '🦸‍♀️', '🦹'],
+                        text: 'Super Team!',
+                        type: 'team',
+                        tapEmojis: true
+                    },
+                    {
+                        sequence: ['💪', '→', '⚡', '→', '✨'],
+                        text: 'Power Up!',
+                        type: 'action'
+                    },
+                    {
+                        emojis: ['😴', '💭', '⚡'],
+                        text: 'Recharge',
+                        type: 'sleep'
+                    },
+                    {
+                        emojis: ['🦸', '✨', '💪'],
+                        text: user.name + ' is SUPER!',
+                        type: 'victory'
+                    }
+                ]
+            },
+            ocean: {
+                title: '🌊',
+                panels: [
+                    {
+                        emojis: ['🤿', '🌊', '🐠'],
+                        text: user.name + ' the Diver',
+                        type: 'intro'
+                    },
+                    {
+                        emojis: ['🤿', '⚠️', '🔧'],
+                        text: 'Gear Check Needed!',
+                        type: 'problem'
+                    },
+                    {
+                        emojis: ['🤿', '→', '🏝️'],
+                        text: 'To Dive Base!',
+                        type: 'journey'
+                    },
+                    {
+                        emojis: ['🧜‍♂️', '🧜‍♀️', '🐬'],
+                        text: 'Ocean Helpers!',
+                        type: 'team',
+                        tapEmojis: true
+                    },
+                    {
+                        sequence: ['🤿', '→', '🔧', '→', '✨'],
+                        text: 'Fixing Gear...',
+                        type: 'action'
+                    },
+                    {
+                        emojis: ['😴', '💭', '🐚'],
+                        text: 'Rest Time',
+                        type: 'sleep'
+                    },
+                    {
+                        emojis: ['🤿', '✨', '🌊'],
+                        text: user.name + ' is Ready!',
+                        type: 'victory'
+                    }
+                ]
+            },
+            dinosaur: {
+                title: '🦕',
+                panels: [
+                    {
+                        emojis: ['🦕', '🌋', '🌴'],
+                        text: user.name + ' the Explorer',
+                        type: 'intro'
+                    },
+                    {
+                        emojis: ['🦕', '⚠️', '🔧'],
+                        text: 'Need Help!',
+                        type: 'problem'
+                    },
+                    {
+                        emojis: ['🦕', '→', '🏕️'],
+                        text: 'To Dino Camp!',
+                        type: 'journey'
+                    },
+                    {
+                        emojis: ['🦖', '🦕', '🦴'],
+                        text: 'Dino Friends!',
+                        type: 'team',
+                        tapEmojis: true
+                    },
+                    {
+                        sequence: ['🦕', '→', '💚', '→', '✨'],
+                        text: 'Getting Help...',
+                        type: 'action'
+                    },
+                    {
+                        emojis: ['😴', '💭', '🌙'],
+                        text: 'Rest Time',
+                        type: 'sleep'
+                    },
+                    {
+                        emojis: ['🦕', '✨', '💪'],
+                        text: user.name + ' is Strong!',
+                        type: 'victory'
+                    }
+                ]
+            },
+            fantasy: {
+                title: '🏰',
+                panels: [
+                    {
+                        emojis: ['👑', '🏰', '⭐'],
+                        text: user.name + ' the Knight',
+                        type: 'intro'
+                    },
+                    {
+                        emojis: ['⚔️', '⚠️', '🔧'],
+                        text: 'Sword Needs Magic!',
+                        type: 'problem'
+                    },
+                    {
+                        emojis: ['👑', '→', '🏰'],
+                        text: 'To the Castle!',
+                        type: 'journey'
+                    },
+                    {
+                        emojis: ['🧙', '👸', '🧚'],
+                        text: 'Magic Helpers!',
+                        type: 'team',
+                        tapEmojis: true
+                    },
+                    {
+                        sequence: ['⚔️', '→', '✨', '→', '💫'],
+                        text: 'Adding Magic...',
+                        type: 'action'
+                    },
+                    {
+                        emojis: ['😴', '💭', '🌟'],
+                        text: 'Dream Time',
+                        type: 'sleep'
+                    },
+                    {
+                        emojis: ['👑', '✨', '⚔️'],
+                        text: user.name + ' is Magical!',
+                        type: 'victory'
+                    }
+                ]
+            },
+            safari: {
+                title: '🦁',
+                panels: [
+                    {
+                        emojis: ['🦁', '🌍', '🌳'],
+                        text: user.name + ' the Adventurer',
+                        type: 'intro'
+                    },
+                    {
+                        emojis: ['🦁', '⚠️', '🔧'],
+                        text: 'Need Checkup!',
+                        type: 'problem'
+                    },
+                    {
+                        emojis: ['🦁', '→', '🏕️'],
+                        text: 'To Safari Camp!',
+                        type: 'journey'
+                    },
+                    {
+                        emojis: ['🦒', '🐘', '🦓'],
+                        text: 'Animal Friends!',
+                        type: 'team',
+                        tapEmojis: true
+                    },
+                    {
+                        sequence: ['🦁', '→', '💚', '→', '✨'],
+                        text: 'Getting Care...',
+                        type: 'action'
+                    },
+                    {
+                        emojis: ['😴', '💭', '🌙'],
+                        text: 'Rest Time',
+                        type: 'sleep'
+                    },
+                    {
+                        emojis: ['🦁', '✨', '💪'],
+                        text: user.name + ' Roars!',
+                        type: 'victory'
+                    }
+                ]
+            }
+        };
+
+        const story = stories[user.theme] || stories.space;
+
+        function initStory() {
+            // Update character
+            const themeChars = {
+                space: '🚀',
+                superhero: '🦸',
+                ocean: '🤿',
+                dinosaur: '🦕',
+                fantasy: '👑',
+                safari: '🦁'
+            };
+            document.getElementById('heroChar').textContent = themeChars[user.theme] || '🦸';
+
+            // Create progress circles
+            const progressBar = document.getElementById('progressBar');
+            story.panels.forEach((_, i) => {
+                const circle = document.createElement('div');
+                circle.className = 'progress-circle' + (i === 0 ? ' current' : '');
+                progressBar.appendChild(circle);
+            });
+
+            // Show first panel
+            showPanel(0);
+        }
+
+        function showPanel(index) {
+            const container = document.getElementById('storyContainer');
+            const panel = story.panels[index];
+
+            container.innerHTML = '';
+
+            const panelDiv = document.createElement('div');
+            panelDiv.className = 'comic-panel active';
+
+            // Build panel based on type
+            if (panel.sequence) {
+                // Animated sequence
+                panelDiv.innerHTML = `
+                    <div class="tiny-text">${panel.text}</div>
+                    <div class="animated-sequence">
+                        ${panel.sequence.map(emoji => `<div class="sequence-item">${emoji}</div>`).join('')}
+                    </div>
+                `;
+            } else if (panel.tapEmojis) {
+                // Interactive emojis
+                panelDiv.innerHTML = `
+                    <div class="tiny-text">${panel.text}</div>
+                    <div class="emoji-scene">
+                        ${panel.emojis.map(emoji => `<div class="scene-emoji" onclick="tapEmoji(event)">${emoji}</div>`).join('')}
+                    </div>
+                `;
+            } else {
+                // Regular scene
+                if (panel.emojis.length === 1) {
+                    panelDiv.innerHTML = `
+                        <div class="mega-emoji" onclick="nextPanel()">${panel.emojis[0]}</div>
+                        <div class="tiny-text">${panel.text}</div>
+                    `;
+                } else {
+                    panelDiv.innerHTML = `
+                        <div class="tiny-text">${panel.text}</div>
+                        <div class="emoji-scene">
+                            ${panel.emojis.map(emoji => `<div class="scene-emoji">${emoji}</div>`).join('')}
+                        </div>
+                    `;
+                }
+            }
+
+            container.appendChild(panelDiv);
+
+            // Update progress
+            const circles = document.querySelectorAll('.progress-circle');
+            circles.forEach((circle, i) => {
+                circle.className = 'progress-circle';
+                if (i < index) circle.classList.add('done');
+                if (i === index) circle.classList.add('current');
+            });
+
+            currentPanel = index;
+        }
+
+        function tapEmoji(event) {
+            const emoji = event.target;
+            emoji.style.transform = 'scale(1.5) rotate(360deg)';
+            emoji.style.filter = 'brightness(1.5)';
+
+            // Confetti
+            createConfetti(emoji);
+
+            setTimeout(() => {
+                emoji.style.transform = 'scale(1)';
+                emoji.style.filter = 'none';
+            }, 500);
+        }
+
+        function nextPanel() {
+            if (currentPanel < story.panels.length - 1) {
+                showPanel(currentPanel + 1);
+            } else {
+                // Story complete!
+                window.location.href = 'post-game-feelings.html';
+            }
+        }
+
+        function createConfetti(source) {
+            const rect = source.getBoundingClientRect();
+            const colors = ['#FF6B9D', '#FFD93D', '#6BCF7F', '#6C63FF'];
+
+            for (let i = 0; i < 20; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.cssText = `
+                    position: fixed;
+                    width: 20px;
+                    height: 20px;
+                    background: ${colors[Math.floor(Math.random() * colors.length)]};
+                    border-radius: 50%;
+                    left: ${rect.left + rect.width/2}px;
+                    top: ${rect.top + rect.height/2}px;
+                    pointer-events: none;
+                    z-index: 9999;
+                `;
+                document.body.appendChild(confetti);
+
+                const angle = (Math.random() * 360) * Math.PI / 180;
+                const velocity = Math.random() * 300 + 200;
+                const vx = Math.cos(angle) * velocity;
+                const vy = Math.sin(angle) * velocity;
+
+                confetti.animate([
+                    { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+                    { transform: `translate(${vx}px, ${vy}px) scale(0)`, opacity: 0 }
+                ], {
+                    duration: 1000,
+                    easing: 'cubic-bezier(0, 0.5, 0.5, 1)'
+                }).onfinish = () => confetti.remove();
+            }
+        }
+
+        // Start!
+        initStory();
+
+        // Spacebar or click anywhere to advance
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'Space') nextPanel();
+        });
+    </script>
+</body>
+</html>

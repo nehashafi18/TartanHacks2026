@@ -1,0 +1,246 @@
+/* Kid-Friendly Enhanced Styles */
+
+/* Colorful animations */
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes wiggle {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-5deg); }
+    75% { transform: rotate(5deg); }
+}
+
+@keyframes rainbow {
+    0% { filter: hue-rotate(0deg); }
+    100% { filter: hue-rotate(360deg); }
+}
+
+@keyframes sparkle {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(1.2); }
+}
+
+/* Fun, kid-friendly overrides */
+body {
+    font-family: 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive, sans-serif !important;
+}
+
+.card-icon {
+    animation: bounce 2s ease-in-out infinite;
+    display: inline-block;
+    font-size: 4.5rem !important;
+}
+
+.hero-card {
+    background: linear-gradient(135deg, #FFE5EC, #FFF5F7) !important;
+    border: 4px solid transparent !important;
+    border-image: linear-gradient(45deg, #FF6B9D, #FFD93D, #6BCF7F, #6C63FF) 1 !important;
+}
+
+.hero-card:hover {
+    transform: translateY(-15px) rotate(2deg) scale(1.05) !important;
+    box-shadow: 0 20px 40px rgba(255, 107, 157, 0.4) !important;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #FF6B9D, #FFD93D) !important;
+    border: 3px solid white !important;
+    font-size: 1.2rem !important;
+    font-weight: 900 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1px !important;
+    box-shadow: 0 6px 20px rgba(255, 107, 157, 0.5) !important;
+}
+
+.btn-primary:hover {
+    animation: wiggle 0.5s ease !important;
+    box-shadow: 0 8px 30px rgba(255, 107, 157, 0.7) !important;
+}
+
+.story-panel {
+    background: linear-gradient(135deg, #FFFFFF, #FFE5EC) !important;
+    border: 5px solid #FF6B9D !important;
+    border-radius: 30px !important;
+}
+
+.story-text {
+    font-size: 1.4rem !important;
+    line-height: 2 !important;
+    background: linear-gradient(135deg, #FFF5F7, #FFFFFF) !important;
+    border-radius: 20px !important;
+    border-left: 8px solid #FFD93D !important;
+}
+
+.avatar-image {
+    font-size: 6rem !important;
+    animation: bounce 3s ease-in-out infinite !important;
+}
+
+.skill-badge {
+    font-size: 1.1rem !important;
+    padding: 15px 20px !important;
+    border-radius: 20px !important;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1) !important;
+}
+
+.skill-badge:not(.locked) {
+    animation: sparkle 2s ease-in-out infinite !important;
+}
+
+/* Interactive elements */
+.interactive-activity {
+    background: linear-gradient(135deg, #FFE5EC, #E5F4FF);
+    border-radius: 25px;
+    padding: 30px;
+    margin: 20px 0;
+    border: 4px dashed #FF6B9D;
+    text-align: center;
+}
+
+.activity-button {
+    background: linear-gradient(135deg, #6BCF7F, #6C63FF);
+    color: white;
+    border: none;
+    padding: 20px 40px;
+    font-size: 1.3rem;
+    font-weight: 900;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(108, 99, 255, 0.4);
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+}
+
+.activity-button:hover {
+    transform: scale(1.1) rotate(-2deg);
+    box-shadow: 0 8px 30px rgba(108, 99, 255, 0.6);
+}
+
+.activity-button:active {
+    transform: scale(0.95);
+}
+
+/* Breathing exercise mini-game */
+.breathing-circle {
+    width: 250px;
+    height: 250px;
+    margin: 30px auto;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6C63FF, #A78BFA);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 40px rgba(108, 99, 255, 0.5);
+    transition: transform 4s ease-in-out;
+}
+
+.breathing-circle.breathe-in {
+    transform: scale(1.5);
+    background: linear-gradient(135deg, #FF6B9D, #FFD93D);
+}
+
+.breathing-text {
+    color: white;
+    font-size: 2rem;
+    font-weight: 900;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+/* Hospital item matching game */
+.hospital-item-card {
+    background: white;
+    border-radius: 20px;
+    padding: 20px;
+    margin: 10px;
+    display: inline-block;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 3px solid #E0E0E0;
+    min-width: 120px;
+    text-align: center;
+}
+
+.hospital-item-card:hover {
+    transform: scale(1.1) rotate(5deg);
+    border-color: #FF6B9D;
+    box-shadow: 0 10px 30px rgba(255, 107, 157, 0.3);
+}
+
+.hospital-item-card.correct {
+    background: linear-gradient(135deg, #6BCF7F, #A8E6CF);
+    border-color: #4CAF50;
+    animation: sparkle 1s ease-in-out;
+}
+
+.hospital-item-card .item-emoji {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.hospital-item-card .item-name {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #2C3E50;
+}
+
+/* Progress indicators */
+.progress-bar {
+    background: linear-gradient(90deg, #E0E0E0, #F5F5F5) !important;
+    border-radius: 20px !important;
+    overflow: hidden !important;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.1) !important;
+}
+
+.progress-fill {
+    background: linear-gradient(90deg, #FF6B9D, #FFD93D, #6BCF7F, #6C63FF) !important;
+    background-size: 200% 200% !important;
+    animation: gradient-shift 3s ease infinite !important;
+}
+
+@keyframes gradient-shift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+/* Story choices as fun buttons */
+.choice-btn {
+    background: linear-gradient(135deg, #FFE5EC, #E5F4FF) !important;
+    border: 4px solid #FF6B9D !important;
+    border-radius: 20px !important;
+    padding: 20px 25px !important;
+    font-size: 1.2rem !important;
+    font-weight: 700 !important;
+    transition: all 0.3s ease !important;
+}
+
+.choice-btn:hover {
+    background: linear-gradient(135deg, #FF6B9D, #FFD93D) !important;
+    color: white !important;
+    transform: translateX(15px) scale(1.05) !important;
+    border-color: white !important;
+}
+
+/* Confetti effect for achievements */
+@keyframes confetti-fall {
+    0% {
+        transform: translateY(-100vh) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+.confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background: #FF6B9D;
+    top: -10px;
+    animation: confetti-fall 3s linear forwards;
+    z-index: 9999;
+}

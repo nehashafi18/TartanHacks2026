@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Power-Up Games - Surgery Hero</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="nav-bar">
+        <a href="index.html" class="nav-link">🏠 Home</a>
+        <a href="adventure.html" class="nav-link">📖 Story</a>
+        <a href="tracker.html" class="nav-link">💭 Feelings</a>
+    </div>
+
+    <div class="container games-container">
+        <h1>🎮 Power-Up Training Center</h1>
+        <p class="subtitle">Practice your hero skills!</p>
+
+        <div class="games-grid">
+            <div class="game-card" onclick="startGame('breathing')">
+                <div class="game-icon">🧘</div>
+                <h3>Calm Breathing Quest</h3>
+                <p>Master the power of deep breathing to stay calm</p>
+                <div class="game-stats">
+                    <span>⭐ Level: <span id="breathingLevel">1</span></span>
+                    <span>🏆 Best: <span id="breathingBest">0</span>s</span>
+                </div>
+                <button class="btn btn-primary">Play Now</button>
+            </div>
+
+            <div class="game-card" onclick="startGame('focus')">
+                <div class="game-icon">🎯</div>
+                <h3>Focus Finder</h3>
+                <p>Train your mind to stay focused and brave</p>
+                <div class="game-stats">
+                    <span>⭐ Level: <span id="focusLevel">1</span></span>
+                    <span>🏆 Score: <span id="focusScore">0</span></span>
+                </div>
+                <button class="btn btn-primary">Play Now</button>
+            </div>
+
+            <div class="game-card" onclick="startGame('hospital')">
+                <div class="game-icon">🏥</div>
+                <h3>Hospital Helper</h3>
+                <p>Learn about hospital tools and helpers</p>
+                <div class="game-stats">
+                    <span>⭐ Level: <span id="hospitalLevel">1</span></span>
+                    <span>📚 Items: <span id="itemsLearned">0</span>/10</span>
+                </div>
+                <button class="btn btn-primary">Play Now</button>
+            </div>
+
+            <div class="game-card" onclick="startGame('courage')">
+                <div class="game-icon">💪</div>
+                <h3>Courage Builder</h3>
+                <p>Collect bravery points and face your fears</p>
+                <div class="game-stats">
+                    <span>⭐ Level: <span id="courageLevel">1</span></span>
+                    <span>💎 Points: <span id="couragePoints">0</span></span>
+                </div>
+                <button class="btn btn-primary">Play Now</button>
+            </div>
+        </div>
+
+        <!-- Game Modal -->
+        <div id="gameModal" class="modal">
+            <div class="modal-content game-modal-content">
+                <span class="close-btn" onclick="closeGame()">&times;</span>
+                <div id="gameContainer"></div>
+            </div>
+        </div>
+
+        <div class="achievements-section">
+            <h2>🏆 Your Achievements</h2>
+            <div class="achievements-grid" id="achievementsGrid">
+                <div class="achievement-badge locked">
+                    <div class="badge-icon">🌟</div>
+                    <p>First Game</p>
+                </div>
+                <div class="achievement-badge locked">
+                    <div class="badge-icon">🔥</div>
+                    <p>3-Day Streak</p>
+                </div>
+                <div class="achievement-badge locked">
+                    <div class="badge-icon">🎓</div>
+                    <p>Hospital Expert</p>
+                </div>
+                <div class="achievement-badge locked">
+                    <div class="badge-icon">💎</div>
+                    <p>Calm Master</p>
+                </div>
+                <div class="achievement-badge locked">
+                    <div class="badge-icon">🦸</div>
+                    <p>Super Hero</p>
+                </div>
+                <div class="achievement-badge locked">
+                    <div class="badge-icon">🌈</div>
+                    <p>All Skills</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="games.js"></script>
+</body>
+</html>

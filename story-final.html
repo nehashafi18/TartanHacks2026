@@ -1,0 +1,2046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Story - Surgery Hero</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Fredoka', 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #E8F4F8 0%, #B8E6F5 50%, #FFF9E6 100%);
+            overflow: hidden;
+            height: 100vh;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image:
+                radial-gradient(circle at 20% 30%, rgba(255,255,255,0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(126,200,227,0.2) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .floating-stars {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(255,255,255,0.8);
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+
+        .story-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .interactive-item {
+            cursor: pointer;
+            transition: all 0.3s;
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.2));
+        }
+
+        .interactive-item:hover {
+            transform: scale(1.15) rotate(5deg);
+            filter: drop-shadow(0 8px 15px rgba(0,0,0,0.3));
+        }
+
+        .collectible {
+            position: absolute;
+            cursor: pointer;
+            animation: float-item 3s ease-in-out infinite;
+        }
+
+        @keyframes float-item {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        .collected {
+            animation: collect 0.6s forwards;
+        }
+
+        @keyframes collect {
+            0% { transform: scale(1) rotate(0deg); opacity: 1; }
+            50% { transform: scale(1.5) rotate(180deg); opacity: 0.8; }
+            100% { transform: scale(0) rotate(360deg); opacity: 0; }
+        }
+
+        .choice-buttons {
+            display: flex;
+            gap: 20px;
+            margin-top: 30px;
+            justify-content: center;
+        }
+
+        .choice-btn {
+            background: linear-gradient(135deg, #90C695, #7EC8E3);
+            color: white;
+            border: none;
+            padding: 20px 40px;
+            font-size: 1.5rem;
+            font-weight: 800;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 6px 15px rgba(126, 200, 227, 0.4);
+            transition: all 0.3s;
+        }
+
+        .choice-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(126, 200, 227, 0.6);
+        }
+
+        .breathing-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #7EC8E3, #90C695);
+            margin: 30px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.5s;
+            box-shadow: 0 10px 30px rgba(126, 200, 227, 0.4);
+        }
+
+        .breathing-circle.inhale {
+            transform: scale(1.5);
+            background: linear-gradient(135deg, #90C695, #FFD700);
+        }
+
+        .breathing-circle.exhale {
+            transform: scale(0.8);
+            background: linear-gradient(135deg, #7EC8E3, #A8CAE1);
+        }
+
+        .progress-bar {
+            position: absolute;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+        }
+
+        .progress-dot {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #D4E7F0;
+            border: 3px solid #A8CAE1;
+            transition: all 0.3s;
+        }
+
+        .progress-dot.active {
+            background: #7EC8E3;
+            transform: scale(1.2);
+        }
+
+        .progress-dot.done {
+            background: #90C695;
+            border-color: #6BA96F;
+        }
+
+        .main-illustration {
+            width: 700px;
+            height: 400px;
+            margin: 20px 0;
+            transition: opacity 0.5s;
+        }
+
+        .story-text {
+            font-size: 2rem;
+            color: #2D3748;
+            text-align: center;
+            max-width: 900px;
+            margin: 25px 0;
+            font-weight: 700;
+            line-height: 1.5;
+            text-shadow: 0 2px 4px rgba(255,255,255,0.8);
+            padding: 0 20px;
+        }
+
+        .continue-button {
+            background: linear-gradient(135deg, #7EC8E3, #90C695);
+            color: white;
+            border: none;
+            padding: 25px 60px;
+            font-size: 1.8rem;
+            font-weight: 900;
+            border-radius: 60px;
+            cursor: pointer;
+            margin-top: 30px;
+            box-shadow: 0 8px 20px rgba(126, 200, 227, 0.3);
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .continue-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(126, 200, 227, 0.4);
+        }
+
+        .continue-button:active {
+            transform: translateY(0);
+        }
+
+        .character {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            width: 150px;
+            height: 150px;
+        }
+
+        @keyframes gentle-float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .floating {
+            animation: gentle-float 3s ease-in-out infinite;
+        }
+
+        @keyframes fade-in {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fade-in 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+
+    <div class="story-container">
+        <svg class="main-illustration" id="mainIllustration" viewBox="0 0 600 450">
+            <!-- SVG content will be inserted here -->
+        </svg>
+
+        <div class="story-text fade-in" id="storyText"></div>
+
+        <button class="continue-button" onclick="nextScene()">Continue</button>
+    </div>
+
+    <svg class="character floating" id="heroCharacter" viewBox="0 0 100 100">
+        <!-- Character SVG -->
+    </svg>
+
+    <script src="app.js"></script>
+    <script>
+        const user = getCurrentUser() || {
+            name: 'Alex',
+            theme: 'space',
+            surgeryType: 'tonsil',
+            age: 8
+        };
+
+        let currentScene = 0;
+
+        // PROCEDURE-SPECIFIC STORIES - All Themes & Procedures
+        const procedureStories = {
+            tonsil: {
+                space: {
+                    scenes: [
+                        { text: `Welcome ${user.name}! You're a Space Explorer! Pick your explorer badge:`, svg: 'astronaut', interactive: 'choose-badge' },
+                        { text: "Your ship has two small throat parts causing trouble. Click them to learn more!", svg: 'ship-warning', interactive: 'click-problem' },
+                        { text: "What do you want to pack for your journey? Pick 3 items!", svg: 'collect-supplies', interactive: 'choose-items' },
+                        { text: "How do you want to travel? Pick your transport!", svg: 'journey', interactive: 'choose-transport' },
+                        { text: "You've arrived! Which room do you want to enter first?", svg: 'station-arrive', interactive: 'choose-room' },
+                        { text: "Click each crew member to meet them and learn their job!", svg: 'crew', interactive: 'click-helpers' },
+                        { text: "Which tool should the doctor use first? Click to choose!", svg: 'examination', interactive: 'choose-tool' },
+                        { text: "Ask the doctor a question! Click your choice:", svg: 'explain', interactive: 'ask-question' },
+                        { text: "Pick which suit pieces you want to wear!", svg: 'dress-up', interactive: 'dress' },
+                        { text: "Help count down by clicking the numbers: 5-4-3-2-1!", svg: 'countdown', interactive: 'countdown-click' },
+                        { text: "Let's breathe together! Click to breathe in and out!", svg: 'breathing', interactive: 'breathe' },
+                        { text: "Pick your favorite flavor of sleep medicine!", svg: 'sleep-medicine', interactive: 'choose-flavor' },
+                        { text: "What do you want to dream about? Pick one!", svg: 'sleep', interactive: 'choose-dream' },
+                        { text: "Watch the crew carefully remove the two small parts! Click to see each step!", svg: 'repair', interactive: 'watch-procedure' },
+                        { text: "Everything looks perfect! Click each checkmark!", svg: 'check', interactive: 'find-checks' },
+                        { text: "Time to wake up! Click your eyes to open them slowly!", svg: 'wake-up', interactive: 'wake-game' },
+                        { text: "How does your throat feel? Pick what describes it!", svg: 'recovery', interactive: 'choose-feeling' },
+                        { text: "Pick your favorite treat to help you feel better!", svg: 'ice-cream', interactive: 'choose-treat' },
+                        { text: "What would make you most comfortable? Pick items!", svg: 'rest', interactive: 'choose-comfort' },
+                        { text: `You did it ${user.name}! Pick how to celebrate!`, svg: 'victory', interactive: 'celebrate' }
+                    ]
+                },
+                superhero: {
+                    scenes: [
+                        { text: `${user.name}, you're a mighty Superhero!`, svg: 'hero' },
+                        { text: "Two tiny power blockers are in your voice system", svg: 'hero-warning' },
+                        { text: "Collect your hero badges! Click each one!", svg: 'collect-badges', interactive: 'collect' },
+                        { text: "Fly through the clouds to HQ!", svg: 'hero-fly', interactive: 'click-stars' },
+                        { text: "You've arrived at Hero Headquarters!", svg: 'hq-arrive' },
+                        { text: "The Super Medical Team greets you!", svg: 'team' },
+                        { text: "They check your power levels first", svg: 'hero-exam' },
+                        { text: "The team explains: We'll remove those two blockers", svg: 'hero-explain' },
+                        { text: "Put on your hero recovery suit! Click to dress!", svg: 'hero-dress', interactive: 'dress' },
+                        { text: "Power down sequence: 5-4-3-2-1!", svg: 'countdown', interactive: 'countdown' },
+                        { text: "Breathe with the power orb!", svg: 'breathing', interactive: 'breathe' },
+                        { text: "The sleep serum makes you relax completely", svg: 'hero-serum' },
+                        { text: "Peaceful hero dreams!", svg: 'hero-rest' },
+                        { text: "The team removes the power blockers carefully", svg: 'powerup' },
+                        { text: "System check - everything perfect!", svg: 'hero-check' },
+                        { text: "Time to wake up, hero... you're safe!", svg: 'hero-wake' },
+                        { text: "Your throat may feel different - you're healing!", svg: 'hero-recovery' },
+                        { text: "Click for power-up juice!", svg: 'hero-juice', interactive: 'eat' },
+                        { text: "Rest and recharge your powers!", svg: 'hero-rest' },
+                        { text: `${user.name} is the strongest hero ever!`, svg: 'super-victory' }
+                    ]
+                },
+                fantasy: {
+                    scenes: [
+                        { text: `${user.name}, you're a brave Knight of the realm!`, svg: 'knight' },
+                        { text: "Your magic voice gem has two tiny thorns stuck in it", svg: 'cursed-gem' },
+                        { text: "Collect your quest items! Click each treasure!", svg: 'collect-treasures', interactive: 'collect' },
+                        { text: "Gallop through the kingdom to the castle!", svg: 'castle-journey', interactive: 'click-stars' },
+                        { text: "Welcome to the grand Healing Castle!", svg: 'castle-arrive' },
+                        { text: "The wise Healing Wizards bow to greet you!", svg: 'wizards' },
+                        { text: "They examine your voice gem with magic", svg: 'gem-exam' },
+                        { text: "The wizards explain: We'll use gentle magic to remove the thorns", svg: 'wizard-explain' },
+                        { text: "Put on the enchanted healing robes! Click each one!", svg: 'robes-dress', interactive: 'dress' },
+                        { text: "Count the magic stars: 5-4-3-2-1!", svg: 'countdown', interactive: 'countdown' },
+                        { text: "Breathe with the floating orb of light!", svg: 'breathing', interactive: 'breathe' },
+                        { text: "The sleeping potion tastes like honey and dreams", svg: 'potion' },
+                        { text: "Drift into peaceful castle dreams!", svg: 'castle-sleep' },
+                        { text: "The wizards use gentle magic to remove the thorns", svg: 'magic-healing' },
+                        { text: "They check the gem - it sparkles perfectly!", svg: 'gem-check' },
+                        { text: "Slowly wake up in the soft bed... you're safe!", svg: 'castle-wake' },
+                        { text: "Your throat might feel odd - the magic is healing you!", svg: 'castle-recovery' },
+                        { text: "Click for magical healing elixir!", svg: 'elixir', interactive: 'eat' },
+                        { text: "Rest in the royal chambers!", svg: 'castle-rest' },
+                        { text: `Sir ${user.name}, your voice gem shines bright!`, svg: 'knight-victory' }
+                    ]
+                },
+                ocean: {
+                    scenes: [
+                        { text: `${user.name}, you're an Ocean Explorer!`, svg: 'diver' },
+                        { text: "Two small coral bits are blocking your breathing tube", svg: 'blocked-coral' },
+                        { text: "Collect your diving treasures! Click each shell!", svg: 'collect-shells', interactive: 'collect' },
+                        { text: "Swim through the beautiful reef!", svg: 'swim-journey', interactive: 'click-stars' },
+                        { text: "You've reached the Healing Reef!", svg: 'reef-arrive' },
+                        { text: "The gentle Sea Helpers wave hello!", svg: 'sea-helpers' },
+                        { text: "They check your breathing tube first", svg: 'ocean-exam' },
+                        { text: "The helpers explain: We'll gently clear the coral", svg: 'ocean-explain' },
+                        { text: "Put on your special diving suit! Click each piece!", svg: 'wetsuit', interactive: 'dress' },
+                        { text: "Count the bubbles: 5-4-3-2-1!", svg: 'countdown', interactive: 'countdown' },
+                        { text: "Breathe with the glowing bubble!", svg: 'breathing', interactive: 'breathe' },
+                        { text: "The sleep seaweed makes you feel floaty and calm", svg: 'seaweed' },
+                        { text: "Float in the cozy bubble!", svg: 'bubble-sleep' },
+                        { text: "The helpers carefully clear the coral pieces", svg: 'coral-removal' },
+                        { text: "Everything looks perfect and clear!", svg: 'coral-check' },
+                        { text: "Time to wake up gently... you're safe!", svg: 'ocean-wake' },
+                        { text: "Your throat may feel different - you're healing!", svg: 'ocean-recovery' },
+                        { text: "Click for cool ocean juice!", svg: 'ocean-juice', interactive: 'eat' },
+                        { text: "Rest and float peacefully!", svg: 'ocean-rest' },
+                        { text: `${user.name}, you can breathe easy now!`, svg: 'ocean-victory' }
+                    ]
+                },
+                dinosaur: {
+                    scenes: [
+                        { text: `${user.name}, you're a Mighty Dinosaur!`, svg: 'baby-dino' },
+                        { text: "Two little pebbles are stuck in your roar box", svg: 'dino-problem' },
+                        { text: "Collect your dino eggs! Click each one!", svg: 'collect-eggs', interactive: 'collect' },
+                        { text: "Stomp through the jungle to the Care Den!", svg: 'dino-journey', interactive: 'click-stars' },
+                        { text: "Welcome to the Dino Care Den!", svg: 'den-arrive' },
+                        { text: "The friendly Dino Doctors greet you with smiles!", svg: 'dino-docs' },
+                        { text: "They look at your roar box first", svg: 'dino-exam' },
+                        { text: "The doctors explain: We'll gently take out the pebbles", svg: 'dino-explain' },
+                        { text: "Put on your dino care blanket! Click to snuggle!", svg: 'dino-blanket', interactive: 'dress' },
+                        { text: "Count the stars in the sky: 5-4-3-2-1!", svg: 'countdown', interactive: 'countdown' },
+                        { text: "Breathe with the glowing firefly!", svg: 'breathing', interactive: 'breathe' },
+                        { text: "The sleepy nectar makes you yawn and relax", svg: 'dino-nectar' },
+                        { text: "Curl up in the soft nest of leaves!", svg: 'dino-sleep' },
+                        { text: "The doctors carefully remove the pebbles", svg: 'dino-fix' },
+                        { text: "They check your roar box - all clear!", svg: 'dino-check' },
+                        { text: "Slowly wake up in your cozy nest... safe!", svg: 'dino-wake' },
+                        { text: "Your throat might feel funny - you're getting better!", svg: 'dino-recovery' },
+                        { text: "Click for yummy dino treats!", svg: 'dino-treats', interactive: 'eat' },
+                        { text: "Rest and grow stronger!", svg: 'dino-rest' },
+                        { text: `${user.name} has the mightiest roar!`, svg: 'dino-victory' }
+                    ]
+                },
+                safari: {
+                    scenes: [
+                        { text: `${user.name}, you're a Safari Explorer!`, svg: 'safari-kid' },
+                        { text: "Two tiny burrs are stuck in your animal call whistle", svg: 'whistle-problem' },
+                        { text: "Collect safari badges! Click each one!", svg: 'collect-badges', interactive: 'collect' },
+                        { text: "Trek across the savanna to camp!", svg: 'safari-trek', interactive: 'click-stars' },
+                        { text: "You've reached the Safari Medical Camp!", svg: 'camp-arrive' },
+                        { text: "The caring Camp Doctors welcome you!", svg: 'safari-helpers' },
+                        { text: "They examine your whistle first", svg: 'safari-exam' },
+                        { text: "The doctors explain: We'll gently remove the burrs", svg: 'safari-explain' },
+                        { text: "Put on your safari recovery vest! Click each pocket!", svg: 'safari-vest', interactive: 'dress' },
+                        { text: "Count the fireflies: 5-4-3-2-1!", svg: 'countdown', interactive: 'countdown' },
+                        { text: "Breathe with the glowing lantern!", svg: 'breathing', interactive: 'breathe' },
+                        { text: "The sleep tea makes you feel cozy and warm", svg: 'safari-tea' },
+                        { text: "Snuggle in the comfy tent!", svg: 'tent-sleep' },
+                        { text: "The doctors gently remove the burrs", svg: 'safari-fix' },
+                        { text: "They check everything - perfect!", svg: 'safari-check' },
+                        { text: "Wake up slowly under the tent... you're safe!", svg: 'safari-wake' },
+                        { text: "Your throat might feel odd - you're healing!", svg: 'safari-recovery' },
+                        { text: "Click for cool safari juice!", svg: 'safari-juice', interactive: 'eat' },
+                        { text: "Rest under the stars!", svg: 'safari-rest' },
+                        { text: `${user.name} can call all the animals!`, svg: 'safari-victory' }
+                    ]
+                }
+            },
+            dental: {
+                space: {
+                    scenes: [
+                        { text: `${user.name}, you're a Space Explorer!`, svg: 'astronaut' },
+                        { text: "Your helmet shield needs repair", svg: 'helmet-issue' },
+                        { text: "Visit the Space Station Workshop!", svg: 'workshop' },
+                        { text: "The Tech Crew will help!", svg: 'tech-crew' },
+                        { text: "They'll fix your shield carefully", svg: 'fixing' },
+                        { text: "Quick rest while they work", svg: 'nap' },
+                        { text: `${user.name}'s helmet is perfect!`, svg: 'ready' }
+                    ]
+                },
+                superhero: {
+                    scenes: [
+                        { text: `${user.name}, you're a Superhero!`, svg: 'hero' },
+                        { text: "Your protective mask needs strengthening", svg: 'mask-problem' },
+                        { text: "Zoom to Hero Headquarters!", svg: 'hero-fly' },
+                        { text: "The Power Team is ready!", svg: 'team' },
+                        { text: "They'll make your mask super strong", svg: 'mask-fix' },
+                        { text: "Recharge in the hero bed!", svg: 'hero-rest' },
+                        { text: `${user.name}'s mask is unbreakable!`, svg: 'super-victory' }
+                    ]
+                },
+                fantasy: {
+                    scenes: [
+                        { text: `${user.name}, you're a brave Knight!`, svg: 'knight' },
+                        { text: "Your armor needs fixing", svg: 'armor-crack' },
+                        { text: "Ride to the Blacksmith Castle!", svg: 'castle-journey' },
+                        { text: "The Master Smiths will help!", svg: 'blacksmith' },
+                        { text: "They'll repair your armor with magic metal", svg: 'armor-fix' },
+                        { text: "Rest in the royal chamber!", svg: 'castle-sleep' },
+                        { text: `${user.name}'s armor is shining!`, svg: 'knight-victory' }
+                    ]
+                },
+                ocean: {
+                    scenes: [
+                        { text: `${user.name}, you're an Ocean Explorer!`, svg: 'diver' },
+                        { text: "Your diving mask needs fixing", svg: 'mask-crack' },
+                        { text: "Swim to the Repair Reef!", svg: 'swim-journey' },
+                        { text: "The Sea Fixers are here!", svg: 'sea-helpers' },
+                        { text: "They'll make your mask perfect", svg: 'mask-repair' },
+                        { text: "Float in the rest bubble!", svg: 'bubble-sleep' },
+                        { text: `${user.name} can explore again!`, svg: 'ocean-victory' }
+                    ]
+                },
+                dinosaur: {
+                    scenes: [
+                        { text: `${user.name}, you're a Mighty Dinosaur!`, svg: 'baby-dino' },
+                        { text: "Your teeth need to be super strong", svg: 'dino-teeth' },
+                        { text: "Stomp to the Dino Den!", svg: 'dino-journey' },
+                        { text: "The Tooth Doctors are waiting!", svg: 'dino-docs' },
+                        { text: "They'll make your teeth mighty", svg: 'teeth-fix' },
+                        { text: "Snooze in the cozy cave!", svg: 'dino-sleep' },
+                        { text: `${user.name} has strong dino teeth!`, svg: 'dino-victory' }
+                    ]
+                },
+                safari: {
+                    scenes: [
+                        { text: `${user.name}, you're a Safari Explorer!`, svg: 'safari-kid' },
+                        { text: "Your adventure gear needs fixing", svg: 'gear-problem' },
+                        { text: "Head to the Safari Camp!", svg: 'safari-trek' },
+                        { text: "The Gear Fixers will help!", svg: 'safari-helpers' },
+                        { text: "They'll repair your gear perfectly", svg: 'gear-fix' },
+                        { text: "Sleep under the stars!", svg: 'tent-sleep' },
+                        { text: `${user.name} is ready to explore!`, svg: 'safari-victory' }
+                    ]
+                }
+            },
+            appendix: {
+                space: {
+                    scenes: [
+                        { text: `${user.name}, you're a Space Explorer!`, svg: 'astronaut' },
+                        { text: "A small ship part is causing trouble and needs removing", svg: 'ship-part' },
+                        { text: "Head to the Repair Station!", svg: 'repair-station' },
+                        { text: "Expert mechanics are here to help!", svg: 'mechanics' },
+                        { text: "They'll carefully take out the trouble part", svg: 'removing' },
+                        { text: "Rest while they finish!", svg: 'rest-ship' },
+                        { text: `${user.name}'s ship runs smoother now!`, svg: 'better' }
+                    ]
+                },
+                superhero: {
+                    scenes: [
+                        { text: `${user.name}, you're a Superhero!`, svg: 'hero' },
+                        { text: "A power drainer needs to be removed", svg: 'drainer-problem' },
+                        { text: "Rush to Hero HQ!", svg: 'hero-fly' },
+                        { text: "The Expert Team is ready!", svg: 'team' },
+                        { text: "They'll remove the drainer safely", svg: 'drainer-removal' },
+                        { text: "Recharge your powers!", svg: 'hero-rest' },
+                        { text: `${user.name} is fully powered!`, svg: 'super-victory' }
+                    ]
+                },
+                fantasy: {
+                    scenes: [
+                        { text: `${user.name}, you're a brave Knight!`, svg: 'knight' },
+                        { text: "A cursed stone needs to be removed", svg: 'cursed-stone' },
+                        { text: "Gallop to the Healing Castle!", svg: 'castle-journey' },
+                        { text: "The Healing Wizards await!", svg: 'wizards' },
+                        { text: "They'll remove the curse with magic", svg: 'curse-removal' },
+                        { text: "Sleep in the safe castle!", svg: 'castle-sleep' },
+                        { text: `${user.name} is curse-free and strong!`, svg: 'knight-victory' }
+                    ]
+                },
+                ocean: {
+                    scenes: [
+                        { text: `${user.name}, you're an Ocean Explorer!`, svg: 'diver' },
+                        { text: "A piece of debris is stuck and needs removing", svg: 'debris-stuck' },
+                        { text: "Dive to the Healing Reef!", svg: 'swim-journey' },
+                        { text: "The Sea Doctors will help!", svg: 'sea-helpers' },
+                        { text: "They'll remove the debris gently", svg: 'debris-removal' },
+                        { text: "Float and rest peacefully!", svg: 'bubble-sleep' },
+                        { text: `${user.name} swims freely now!`, svg: 'ocean-victory' }
+                    ]
+                },
+                dinosaur: {
+                    scenes: [
+                        { text: `${user.name}, you're a Mighty Dinosaur!`, svg: 'baby-dino' },
+                        { text: "A sharp thorn is stuck and hurting", svg: 'thorn-stuck' },
+                        { text: "March to the Dino Care Den!", svg: 'dino-journey' },
+                        { text: "The Gentle Dino Docs are here!", svg: 'dino-docs' },
+                        { text: "They'll pull out the thorn carefully", svg: 'thorn-removal' },
+                        { text: "Rest in the soft leaves!", svg: 'dino-sleep' },
+                        { text: `${user.name} feels great now!`, svg: 'dino-victory' }
+                    ]
+                },
+                safari: {
+                    scenes: [
+                        { text: `${user.name}, you're a Safari Explorer!`, svg: 'safari-kid' },
+                        { text: "A splinter is stuck and needs removing", svg: 'splinter-stuck' },
+                        { text: "Walk to Safari Medical Camp!", svg: 'safari-trek' },
+                        { text: "The Safari Doctors will help!", svg: 'safari-helpers' },
+                        { text: "They'll remove the splinter carefully", svg: 'splinter-removal' },
+                        { text: "Rest in the recovery tent!", svg: 'tent-sleep' },
+                        { text: `${user.name} is adventure-ready!`, svg: 'safari-victory' }
+                    ]
+                }
+            }
+        };
+
+        // SVG GRAPHICS LIBRARY (Soft, cartoonish)
+        const svgGraphics = {
+            astronaut: `
+                <!-- Space Background -->
+                <circle cx="150" cy="80" r="15" fill="#FFD700" opacity="0.4">
+                    <animate attributeName="opacity" values="0.3;0.7;0.3" dur="2s" repeatCount="indefinite"/>
+                </circle>
+                <circle cx="450" cy="120" r="12" fill="#FFD700" opacity="0.3">
+                    <animate attributeName="opacity" values="0.2;0.6;0.2" dur="2.5s" repeatCount="indefinite"/>
+                </circle>
+
+                <!-- Astronaut Character -->
+                <ellipse cx="300" cy="280" rx="90" ry="110" fill="#7EC8E3"/>
+                <ellipse cx="300" cy="280" rx="80" ry="100" fill="#A8CAE1"/>
+
+                <!-- Arms -->
+                <ellipse cx="220" cy="270" rx="25" ry="60" fill="#7EC8E3" transform="rotate(-20 220 270)"/>
+                <ellipse cx="380" cy="270" rx="25" ry="60" fill="#7EC8E3" transform="rotate(20 380 270)">
+                    <animateTransform attributeName="transform" type="rotate" values="20 380 270; 25 380 270; 20 380 270" dur="2s" repeatCount="indefinite"/>
+                </ellipse>
+
+                <!-- Helmet -->
+                <circle cx="300" cy="170" r="75" fill="#E8F4F8" opacity="0.8"/>
+                <circle cx="300" cy="170" r="70" fill="url(#helmetGrad)"/>
+                <defs>
+                    <linearGradient id="helmetGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9"/>
+                        <stop offset="100%" stop-color="#E8F4F8" stop-opacity="0.6"/>
+                    </linearGradient>
+                </defs>
+
+                <!-- Face inside helmet -->
+                <circle cx="300" cy="170" r="55" fill="#FFEAA7"/>
+                <circle cx="280" cy="160" r="10" fill="#4A5568"/>
+                <circle cx="320" cy="160" r="10" fill="#4A5568"/>
+                <circle cx="282" cy="158" r="4" fill="#FFFFFF"/>
+                <circle cx="322" cy="158" r="4" fill="#FFFFFF"/>
+                <path d="M 280 185 Q 300 195 320 185" stroke="#4A5568" stroke-width="4" fill="none" stroke-linecap="round"/>
+
+                <!-- Helmet details -->
+                <ellipse cx="300" cy="140" rx="50" ry="15" fill="#FFFFFF" opacity="0.4"/>
+                <rect x="285" y="105" width="30" height="8" rx="4" fill="#FFD700"/>
+
+                <!-- Legs -->
+                <ellipse cx="270" cy="370" rx="30" ry="50" fill="#7EC8E3"/>
+                <ellipse cx="330" cy="370" rx="30" ry="50" fill="#7EC8E3"/>
+                <rect x="255" y="400" width="30" height="25" rx="8" fill="#4A5568"/>
+                <rect x="315" y="400" width="30" height="25" rx="8" fill="#4A5568"/>
+            `,
+            'ship-warning': `
+                <rect x="150" y="150" width="300" height="150" rx="30" fill="#A8CAE1"/>
+                <circle cx="220" cy="225" r="15" fill="#FFD700"/>
+                <circle cx="280" cy="225" r="15" fill="#FFD700"/>
+                <circle cx="340" cy="225" r="15" fill="#FFD700"/>
+                <polygon points="300,80 350,150 250,150" fill="#FFA07A"/>
+                <text x="300" y="350" font-size="20" fill="#4A5568" text-anchor="middle">Communication System</text>
+                <text x="300" y="380" font-size="20" fill="#4A5568" text-anchor="middle">Needs Upgrade</text>
+            `,
+            journey: `
+                <circle cx="150" cy="200" r="40" fill="#7EC8E3" opacity="0.5"/>
+                <circle cx="250" cy="200" r="40" fill="#7EC8E3" opacity="0.5"/>
+                <circle cx="350" cy="200" r="40" fill="#7EC8E3" opacity="0.5"/>
+                <circle cx="450" cy="200" r="40" fill="#7EC8E3" opacity="0.5"/>
+                <rect x="200" y="280" width="200" height="120" rx="20" fill="#90C695"/>
+                <circle cx="250" cy="310" r="20" fill="#FFEAA7"/>
+                <circle cx="350" cy="310" r="20" fill="#FFEAA7"/>
+                <text x="300" y="420" font-size="22" fill="#4A5568" text-anchor="middle" font-weight="bold">To the Station!</text>
+            `,
+            crew: `
+                <!-- Helper 1 -->
+                <ellipse cx="180" cy="270" rx="48" ry="75" fill="#7EC8E3"/>
+                <circle cx="180" cy="185" r="52" fill="#FFEAA7"/>
+                <circle cx="165" cy="175" r="10" fill="#4A5568"/>
+                <circle cx="195" cy="175" r="10" fill="#4A5568"/>
+                <path d="M 165 200 Q 180 210 195 200" stroke="#4A5568" stroke-width="3" fill="none"/>
+                <ellipse cx="145" cy="270" rx="18" ry="50" fill="#7EC8E3" transform="rotate(-15 145 270)"/>
+                <path d="M 130 265 L 125 275" stroke="#FFEAA7" stroke-width="8" stroke-linecap="round">
+                    <animateTransform attributeName="transform" type="rotate" values="0 130 265; 10 130 265; 0 130 265" dur="2s" repeatCount="indefinite"/>
+                </path>
+
+                <!-- Helper 2 -->
+                <ellipse cx="300" cy="275" rx="50" ry="78" fill="#90C695"/>
+                <circle cx="300" cy="185" r="54" fill="#FFB6C1"/>
+                <circle cx="285" cy="175" r="10" fill="#4A5568"/>
+                <circle cx="315" cy="175" r="10" fill="#4A5568"/>
+                <path d="M 285 200 Q 300 210 315 200" stroke="#4A5568" stroke-width="3" fill="none"/>
+                <ellipse cx="260" cy="275" rx="18" ry="52" fill="#90C695" transform="rotate(-12 260 275)"/>
+                <ellipse cx="340" cy="275" rx="18" ry="52" fill="#90C695" transform="rotate(12 340 275)"/>
+
+                <!-- Helper 3 -->
+                <ellipse cx="420" cy="270" rx="48" ry="75" fill="#FFA07A"/>
+                <circle cx="420" cy="185" r="52" fill="#DDA0DD"/>
+                <circle cx="405" cy="175" r="10" fill="#4A5568"/>
+                <circle cx="435" cy="175" r="10" fill="#4A5568"/>
+                <path d="M 405 200 Q 420 210 435 200" stroke="#4A5568" stroke-width="3" fill="none"/>
+                <ellipse cx="455" cy="270" rx="18" ry="50" fill="#FFA07A" transform="rotate(15 455 270)">
+                    <animateTransform attributeName="transform" type="rotate" values="15 455 270; 20 455 270; 15 455 270" dur="2s" repeatCount="indefinite"/>
+                </ellipse>
+            `,
+            repair: `
+                <rect x="200" y="150" width="200" height="150" rx="25" fill="#E8F4F8"/>
+                <circle cx="300" cy="225" r="40" fill="#90C695"/>
+                <path d="M 300 185 L 300 265 M 260 225 L 340 225" stroke="#7EC8E3" stroke-width="8"/>
+                <circle cx="280" cy="280" r="8" fill="#FFD700"/>
+                <circle cx="300" cy="290" r="8" fill="#FFD700"/>
+                <circle cx="320" cy="280" r="8" fill="#FFD700"/>
+                <text x="300" y="360" font-size="20" fill="#4A5568" text-anchor="middle">Upgrading System...</text>
+            `,
+            sleep: `
+                <ellipse cx="300" cy="250" rx="180" ry="120" fill="#A8CAE1" opacity="0.3"/>
+                <circle cx="300" cy="220" r="50" fill="#FFEAA7"/>
+                <path d="M 280 210 Q 285 215 290 210" fill="#4A5568"/>
+                <path d="M 310 210 Q 315 215 320 210" fill="#4A5568"/>
+                <path d="M 285 235 Q 300 240 315 235" stroke="#4A5568" stroke-width="2" fill="none"/>
+                <circle cx="200" cy="150" r="15" fill="#FFD700" opacity="0.6"/>
+                <circle cx="240" cy="130" r="12" fill="#FFD700" opacity="0.5"/>
+                <circle cx="360" cy="140" r="18" fill="#FFD700" opacity="0.7"/>
+                <text x="300" y="380" font-size="22" fill="#4A5568" text-anchor="middle" font-weight="bold">Sweet Dreams!</text>
+            `,
+            victory: `
+                <circle cx="300" cy="200" r="70" fill="#FFEAA7"/>
+                <circle cx="280" cy="190" r="10" fill="#4A5568"/>
+                <circle cx="320" cy="190" r="10" fill="#4A5568"/>
+                <path d="M 270 220 Q 300 240 330 220" stroke="#4A5568" stroke-width="4" fill="none"/>
+                <ellipse cx="300" cy="290" rx="80" ry="100" fill="#90C695"/>
+                <polygon points="250,120 260,150 230,150" fill="#FFD700"/>
+                <polygon points="350,120 360,150 340,150" fill="#FFD700"/>
+                <circle cx="300" cy="400" r="50" fill="#7EC8E3" opacity="0.3"/>
+                <text x="300" y="430" font-size="26" fill="#4A5568" text-anchor="middle" font-weight="bold">All Ready!</text>
+            `,
+
+            // SUPERHERO THEME
+            hero: `
+                <!-- Background energy -->
+                <circle cx="300" cy="200" r="150" fill="#FFD700" opacity="0.1">
+                    <animate attributeName="r" values="150;170;150" dur="2s" repeatCount="indefinite"/>
+                </circle>
+
+                <!-- Superhero body -->
+                <ellipse cx="300" cy="290" rx="85" ry="105" fill="#FFA07A"/>
+                <ellipse cx="300" cy="290" rx="70" ry="95" fill="#FF6B9D"/>
+
+                <!-- Cape -->
+                <path d="M 240 240 Q 180 300 200 380 L 220 380 Q 210 310 240 260 Z" fill="#FFD700" opacity="0.8">
+                    <animateTransform attributeName="transform" type="rotate" values="0 240 240; -5 240 240; 0 240 240" dur="2s" repeatCount="indefinite"/>
+                </path>
+                <path d="M 360 240 Q 420 300 400 380 L 380 380 Q 390 310 360 260 Z" fill="#FFD700" opacity="0.8">
+                    <animateTransform attributeName="transform" type="rotate" values="0 360 240; 5 360 240; 0 360 240" dur="2s" repeatCount="indefinite"/>
+                </path>
+
+                <!-- Arms -->
+                <ellipse cx="230" cy="280" rx="28" ry="65" fill="#FFEAA7" transform="rotate(-15 230 280)"/>
+                <ellipse cx="370" cy="280" rx="28" ry="65" fill="#FFEAA7" transform="rotate(15 370 280)">
+                    <animateTransform attributeName="transform" type="rotate" values="15 370 280; 20 370 280; 15 370 280" dur="1.5s" repeatCount="indefinite"/>
+                </ellipse>
+
+                <!-- Head -->
+                <circle cx="300" cy="180" r="65" fill="#FFEAA7"/>
+                <circle cx="275" cy="170" r="12" fill="#4A5568"/>
+                <circle cx="325" cy="170" r="12" fill="#4A5568"/>
+                <circle cx="278" cy="167" r="5" fill="#FFFFFF"/>
+                <circle cx="328" cy="167" r="5" fill="#FFFFFF"/>
+                <path d="M 275 200 Q 300 215 325 200" stroke="#4A5568" stroke-width="4" fill="none" stroke-linecap="round"/>
+
+                <!-- Mask -->
+                <ellipse cx="300" cy="170" rx="80" ry="30" fill="#FF6B9D"/>
+                <circle cx="275" cy="170" r="18" fill="#FFFFFF" opacity="0.3"/>
+                <circle cx="325" cy="170" r="18" fill="#FFFFFF" opacity="0.3"/>
+
+                <!-- Belt -->
+                <rect x="260" y="315" width="80" height="15" rx="7" fill="#FFD700"/>
+                <circle cx="300" cy="322" r="8" fill="#FFFFFF"/>
+
+                <!-- Legs -->
+                <ellipse cx="270" cy="380" rx="32" ry="55" fill="#FFA07A"/>
+                <ellipse cx="330" cy="380" rx="32" ry="55" fill="#FFA07A"/>
+
+                <!-- Boots -->
+                <ellipse cx="270" cy="415" rx="35" ry="20" fill="#FFD700"/>
+                <ellipse cx="330" cy="415" rx="35" ry="20" fill="#FFD700"/>
+            `,
+            'hero-warning': `
+                <rect x="180" y="180" width="240" height="120" rx="20" fill="#FFA07A"/>
+                <circle cx="300" cy="240" r="30" fill="#FFD700"/>
+                <path d="M 300 220 L 300 250 M 300 260 L 300 265" stroke="#4A5568" stroke-width="5"/>
+                <text x="300" y="340" font-size="20" fill="#4A5568" text-anchor="middle">Power Needs Boost</text>
+            `,
+            'hero-fly': `
+                <circle cx="300" cy="180" r="50" fill="#FFEAA7"/>
+                <ellipse cx="300" cy="260" rx="65" ry="85" fill="#FFA07A"/>
+                <path d="M 235 180 L 180 160" stroke="#FFA07A" stroke-width="8"/>
+                <path d="M 365 180 L 420 160" stroke="#FFA07A" stroke-width="8"/>
+                <circle cx="180" cy="310" r="25" fill="#A8CAE1" opacity="0.4"/>
+                <circle cx="420" cy="320" r="30" fill="#A8CAE1" opacity="0.3"/>
+                <text x="300" y="390" font-size="22" fill="#4A5568" text-anchor="middle" font-weight="bold">Flying to HQ!</text>
+            `,
+            team: `
+                <circle cx="200" cy="180" r="45" fill="#FFEAA7"/>
+                <ellipse cx="200" cy="260" rx="42" ry="68" fill="#FFA07A"/>
+                <circle cx="300" cy="180" r="45" fill="#FFB6C1"/>
+                <ellipse cx="300" cy="260" rx="42" ry="68" fill="#90C695"/>
+                <circle cx="400" cy="180" r="45" fill="#DDA0DD"/>
+                <ellipse cx="400" cy="260" rx="42" ry="68" fill="#7EC8E3"/>
+                <text x="300" y="380" font-size="24" fill="#4A5568" text-anchor="middle" font-weight="bold">Power Team!</text>
+            `,
+            powerup: `
+                <circle cx="300" cy="225" r="60" fill="#FFD700" opacity="0.6"/>
+                <circle cx="300" cy="225" r="40" fill="#FFA07A"/>
+                <polygon points="300,175 320,210 285,210" fill="#FFD700"/>
+                <polygon points="300,275 280,240 315,240" fill="#FFD700"/>
+                <circle cx="250" cy="200" r="10" fill="#FFD700"/>
+                <circle cx="350" cy="250" r="12" fill="#FFD700"/>
+                <text x="300" y="350" font-size="20" fill="#4A5568" text-anchor="middle">Boosting Powers!</text>
+            `,
+            'hero-rest': `
+                <ellipse cx="300" cy="240" rx="170" ry="110" fill="#FFA07A" opacity="0.3"/>
+                <circle cx="300" cy="210" r="45" fill="#FFEAA7"/>
+                <path d="M 280 200 Q 285 205 290 200" fill="#4A5568"/>
+                <path d="M 310 200 Q 315 205 320 200" fill="#4A5568"/>
+                <polygon points="280,160 290,180 270,180" fill="#FFD700"/>
+                <text x="300" y="360" font-size="22" fill="#4A5568" text-anchor="middle" font-weight="bold">Recharging!</text>
+            `,
+            'super-victory': `
+                <circle cx="300" cy="190" r="65" fill="#FFEAA7"/>
+                <circle cx="280" cy="180" r="10" fill="#4A5568"/>
+                <circle cx="320" cy="180" r="10" fill="#4A5568"/>
+                <path d="M 270 210 Q 300 235 330 210" stroke="#4A5568" stroke-width="4" fill="none"/>
+                <ellipse cx="300" cy="285" rx="75" ry="95" fill="#FFA07A"/>
+                <polygon points="280,130 290,160 270,160" fill="#FFD700"/>
+                <polygon points="320,130 330,160 310,160" fill="#FFD700"/>
+                <circle cx="200" cy="300" r="20" fill="#FFD700" opacity="0.5"/>
+                <circle cx="400" cy="310" r="25" fill="#FFD700" opacity="0.4"/>
+                <text x="300" y="420" font-size="26" fill="#4A5568" text-anchor="middle" font-weight="bold">Super Strong!</text>
+            `,
+            'mask-problem': `
+                <circle cx="300" cy="200" r="70" fill="#A8CAE1"/>
+                <rect x="250" y="180" width="100" height="50" rx="10" fill="#FFA07A"/>
+                <path d="M 270 200 L 290 210" stroke="#FF6B6B" stroke-width="3"/>
+                <text x="300" y="320" font-size="20" fill="#4A5568" text-anchor="middle">Mask Needs Fix</text>
+            `,
+            'mask-fix': `
+                <circle cx="300" cy="200" r="70" fill="#A8CAE1"/>
+                <rect x="250" y="180" width="100" height="50" rx="10" fill="#90C695"/>
+                <circle cx="280" cy="200" r="8" fill="#FFD700"/>
+                <circle cx="320" cy="200" r="8" fill="#FFD700"/>
+                <text x="300" y="320" font-size="20" fill="#4A5568" text-anchor="middle">Mask is Strong!</text>
+            `,
+            'drainer-problem': `
+                <rect x="200" y="180" width="200" height="100" rx="15" fill="#FFA07A"/>
+                <circle cx="300" cy="230" r="25" fill="#FF6B6B"/>
+                <path d="M 300 205 L 300 255" stroke="#4A5568" stroke-width="4"/>
+                <text x="300" y="320" font-size="20" fill="#4A5568" text-anchor="middle">Power Drainer</text>
+            `,
+            'drainer-removal': `
+                <rect x="200" y="180" width="200" height="100" rx="15" fill="#90C695"/>
+                <circle cx="300" cy="230" r="30" fill="#FFD700"/>
+                <text x="300" cy="238" font-size="24" fill="#4A5568" text-anchor="middle">✓</text>
+                <text x="300" y="320" font-size="20" fill="#4A5568" text-anchor="middle">Drainer Removed!</text>
+            `,
+
+            // FANTASY THEME
+            knight: `
+                <!-- Castle background -->
+                <rect x="50" y="100" width="80" height="120" rx="5" fill="#DDA0DD" opacity="0.2"/>
+                <rect x="470" y="120" width="80" height="100" rx="5" fill="#A8CAE1" opacity="0.2"/>
+
+                <!-- Knight body with armor -->
+                <ellipse cx="300" cy="300" rx="80" ry="100" fill="#A8CAE1"/>
+                <ellipse cx="300" cy="300" rx="70" ry="90" fill="#C4D7E6"/>
+
+                <!-- Armor plates -->
+                <rect x="260" y="270" width="80" height="50" rx="8" fill="#E8F4F8"/>
+                <circle cx="300" cy="295" r="15" fill="#FFD700"/>
+
+                <!-- Arms with gauntlets -->
+                <ellipse cx="235" cy="290" rx="25" ry="70" fill="#A8CAE1" transform="rotate(-10 235 290)"/>
+                <ellipse cx="365" cy="290" rx="25" ry="70" fill="#A8CAE1" transform="rotate(10 365 290)"/>
+                <rect x="220" y="340" width="30" height="25" rx="5" fill="#B8C8D8"/>
+                <rect x="350" y="340" width="30" height="25" rx="5" fill="#B8C8D8"/>
+
+                <!-- Head -->
+                <circle cx="300" cy="180" r="60" fill="#FFEAA7"/>
+                <circle cx="278" cy="170" r="11" fill="#4A5568"/>
+                <circle cx="322" cy="170" r="11" fill="#4A5568"/>
+                <circle cx="281" cy="167" r="4" fill="#FFFFFF"/>
+                <circle cx="325" cy="167" r="4" fill="#FFFFFF"/>
+                <path d="M 278 200 Q 300 212 322 200" stroke="#4A5568" stroke-width="4" fill="none" stroke-linecap="round"/>
+
+                <!-- Helmet -->
+                <rect x="250" y="130" width="100" height="35" rx="17" fill="#DDA0DD"/>
+                <ellipse cx="300" cy="145" rx="55" ry="20" fill="#C4B5D6"/>
+                <polygon points="275,125 300,100 325,125" fill="#DDA0DD"/>
+                <rect x="295" y="95" width="10" height="15" rx="3" fill="#FFD700"/>
+                <circle cx="300" cy="90" r="5" fill="#FFD700"/>
+
+                <!-- Legs -->
+                <ellipse cx="270" cy="385" rx="30" ry="50" fill="#A8CAE1"/>
+                <ellipse cx="330" cy="385" rx="30" ry="50" fill="#A8CAE1"/>
+
+                <!-- Boots -->
+                <rect x="250" y="410" width="40" height="20" rx="8" fill="#7A8A9A"/>
+                <rect x="310" y="410" width="40" height="20" rx="8" fill="#7A8A9A"/>
+            `,
+            'cursed-gem': `
+                <circle cx="300" cy="225" r="50" fill="#DDA0DD" opacity="0.6"/>
+                <polygon points="300,185 330,215 300,265 270,215" fill="#DDA0DD"/>
+                <path d="M 280 210 L 320 240" stroke="#FF6B6B" stroke-width="3"/>
+                <path d="M 320 210 L 280 240" stroke="#FF6B6B" stroke-width="3"/>
+                <text x="300" y="340" font-size="20" fill="#4A5568" text-anchor="middle">Gem Has Thorns</text>
+            `,
+            'castle-journey': `
+                <rect x="350" y="180" width="120" height="140" rx="10" fill="#DDA0DD"/>
+                <rect x="390" y="140" width="40" height="50" rx="5" fill="#DDA0DD"/>
+                <polygon points="410,130 390,150 430,150" fill="#A8CAE1"/>
+                <circle cx="150" cy="300" r="30" fill="#90C695" opacity="0.5"/>
+                <circle cx="220" cy="280" r="35" fill="#90C695" opacity="0.5"/>
+                <text x="300" y="390" font-size="22" fill="#4A5568" text-anchor="middle" font-weight="bold">To the Castle!</text>
+            `,
+            wizards: `
+                <circle cx="200" cy="180" r="48" fill="#FFEAA7"/>
+                <ellipse cx="200" cy="265" rx="50" ry="75" fill="#DDA0DD"/>
+                <polygon points="200,125 180,165 220,165" fill="#DDA0DD"/>
+                <circle cx="400" cy="180" r="48" fill="#FFB6C1"/>
+                <ellipse cx="400" cy="265" rx="50" ry="75" fill="#A8CAE1"/>
+                <polygon points="400,125 380,165 420,165" fill="#A8CAE1"/>
+                <text x="300" y="380" font-size="24" fill="#4A5568" text-anchor="middle" font-weight="bold">Healing Wizards!</text>
+            `,
+            'magic-healing': `
+                <circle cx="300" cy="220" r="55" fill="#DDA0DD" opacity="0.4"/>
+                <polygon points="300,180 325,215 300,260 275,215" fill="#FFD700"/>
+                <circle cx="260" cy="190" r="12" fill="#DDA0DD" opacity="0.6"/>
+                <circle cx="340" cy="200" r="15" fill="#A8CAE1" opacity="0.6"/>
+                <circle cx="300" cy="280" r="10" fill="#90C695"/>
+                <text x="300" y="350" font-size="20" fill="#4A5568" text-anchor="middle">Magic Healing!</text>
+            `,
+            'castle-sleep': `
+                <ellipse cx="300" cy="240" rx="165" ry="105" fill="#DDA0DD" opacity="0.3"/>
+                <circle cx="300" cy="210" r="48" fill="#FFEAA7"/>
+                <path d="M 280 200 Q 285 205 290 200" fill="#4A5568"/>
+                <path d="M 310 200 Q 315 205 320 200" fill="#4A5568"/>
+                <circle cx="220" cy="160" r="14" fill="#FFD700" opacity="0.5"/>
+                <circle cx="380" cy="170" r="16" fill="#FFD700" opacity="0.6"/>
+                <text x="300" y="370" font-size="22" fill="#4A5568" text-anchor="middle" font-weight="bold">Castle Dreams!</text>
+            `,
+            'knight-victory': `
+                <circle cx="300" cy="195" r="62" fill="#FFEAA7"/>
+                <circle cx="280" cy="185" r="10" fill="#4A5568"/>
+                <circle cx="320" cy="185" r="10" fill="#4A5568"/>
+                <path d="M 270 215 Q 300 235 330 215" stroke="#4A5568" stroke-width="4" fill="none"/>
+                <ellipse cx="300" cy="290" rx="72" ry="92" fill="#A8CAE1"/>
+                <rect x="250" y="155" width="100" height="28" rx="14" fill="#FFD700"/>
+                <polygon points="250,125 280,145 220,145" fill="#FFD700"/>
+                <polygon points="350,125 380,145 320,145" fill="#FFD700"/>
+                <text x="300" y="420" font-size="26" fill="#4A5568" text-anchor="middle" font-weight="bold">Victory!</text>
+            `,
+            'armor-crack': `
+                <ellipse cx="300" cy="240" rx="80" ry="100" fill="#A8CAE1"/>
+                <path d="M 300 180 L 310 260" stroke="#FF6B6B" stroke-width="4"/>
+                <text x="300" y="360" font-size="20" fill="#4A5568" text-anchor="middle">Armor Needs Fix</text>
+            `,
+            blacksmith: `
+                <circle cx="300" cy="180" r="50" fill="#FFEAA7"/>
+                <ellipse cx="300" cy="270" rx="65" ry="80" fill="#7EC8E3"/>
+                <rect x="240" y="230" width="30" height="70" fill="#7EC8E3"/>
+                <rect x="330" y="230" width="30" height="70" fill="#7EC8E3"/>
+                <rect x="350" y="260" width="50" height="40" rx="5" fill="#DDA0DD"/>
+                <text x="300" y="380" font-size="22" fill="#4A5568" text-anchor="middle" font-weight="bold">Master Smith!</text>
+            `,
+            'armor-fix': `
+                <ellipse cx="300" cy="240" rx="80" ry="100" fill="#A8CAE1"/>
+                <circle cx="300" cy="220" r="25" fill="#FFD700"/>
+                <circle cx="270" cy="260" r="10" fill="#FFD700"/>
+                <circle cx="330" cy="260" r="10" fill="#FFD700"/>
+                <text x="300" y="370" font-size="20" fill="#4A5568" text-anchor="middle">Armor Fixed!</text>
+            `,
+            'cursed-stone': `
+                <circle cx="300" cy="230" r="45" fill="#DDA0DD"/>
+                <circle cx="300" cy="230" r="30" fill="#FF6B6B" opacity="0.6"/>
+                <path d="M 280 210 L 320 250" stroke="#4A5568" stroke-width="3"/>
+                <path d="M 320 210 L 280 250" stroke="#4A5568" stroke-width="3"/>
+                <text x="300" y="320" font-size="20" fill="#4A5568" text-anchor="middle">Cursed Stone</text>
+            `,
+            'curse-removal': `
+                <circle cx="300" cy="230" r="45" fill="#90C695"/>
+                <circle cx="300" cy="230" r="30" fill="#FFD700" opacity="0.7"/>
+                <text x="300" y="238" font-size="30" fill="#4A5568" text-anchor="middle">✓</text>
+                <circle cx="260" cy="200" r="10" fill="#FFD700" opacity="0.5"/>
+                <circle cx="340" cy="250" r="12" fill="#FFD700" opacity="0.6"/>
+                <text x="300" y="320" font-size="20" fill="#4A5568" text-anchor="middle">Curse Lifted!</text>
+            `,
+
+            // OCEAN THEME
+            diver: `
+                <!-- Ocean bubbles background -->
+                <circle cx="120" cy="100" r="25" fill="#7EC8E3" opacity="0.3">
+                    <animate attributeName="cy" values="100;50;100" dur="3s" repeatCount="indefinite"/>
+                </circle>
+                <circle cx="480" cy="150" r="30" fill="#90C695" opacity="0.2">
+                    <animate attributeName="cy" values="150;100;150" dur="4s" repeatCount="indefinite"/>
+                </circle>
+                <circle cx="200" cy="350" r="20" fill="#7EC8E3" opacity="0.25">
+                    <animate attributeName="cy" values="350;320;350" dur="3.5s" repeatCount="indefinite"/>
+                </circle>
+
+                <!-- Diver body with wetsuit -->
+                <ellipse cx="300" cy="300" rx="75" ry="95" fill="#7EC8E3"/>
+                <ellipse cx="300" cy="300" rx="65" ry="85" fill="#90C695"/>
+
+                <!-- Arms -->
+                <ellipse cx="240" cy="290" rx="24" ry="65" fill="#7EC8E3" transform="rotate(-12 240 290)"/>
+                <ellipse cx="360" cy="290" rx="24" ry="65" fill="#7EC8E3" transform="rotate(12 360 290)"/>
+
+                <!-- Oxygen tank on back -->
+                <rect x="280" y="260" width="40" height="80" rx="15" fill="#4A5568" opacity="0.6"/>
+
+                <!-- Head with diving mask -->
+                <circle cx="300" cy="175" r="70" fill="#E8F4F8" opacity="0.7"/>
+                <circle cx="300" cy="175" r="65" fill="#7EC8E3" opacity="0.5"/>
+
+                <!-- Face -->
+                <circle cx="300" cy="175" r="58" fill="#FFEAA7"/>
+                <circle cx="275" cy="165" r="11" fill="#4A5568"/>
+                <circle cx="325" cy="165" r="11" fill="#4A5568"/>
+                <circle cx="278" cy="162" r="4" fill="#FFFFFF"/>
+                <circle cx="328" cy="162" r="4" fill="#FFFFFF"/>
+                <path d="M 275 195 Q 300 208 325 195" stroke="#4A5568" stroke-width="4" fill="none" stroke-linecap="round"/>
+
+                <!-- Diving mask -->
+                <rect x="250" y="155" width="100" height="45" rx="20" fill="#7EC8E3" opacity="0.6"/>
+                <ellipse cx="275" cy="165" rx="22" ry="20" fill="#FFFFFF" opacity="0.4"/>
+                <ellipse cx="325" cy="165" rx="22" ry="20" fill="#FFFFFF" opacity="0.4"/>
+
+                <!-- Snorkel -->
+                <rect x="340" cy="155" width="8" height="60" rx="4" fill="#FFD700"/>
+                <ellipse cx="344" cy="150" rx="12" ry="10" fill="#FFD700"/>
+
+                <!-- Legs with flippers -->
+                <ellipse cx="270" cy="380" rx="28" ry="52" fill="#7EC8E3"/>
+                <ellipse cx="330" cy="380" rx="28" ry="52" fill="#7EC8E3"/>
+                <ellipse cx="270" cy="420" rx="45" ry="22" fill="#FFD700"/>
+                <ellipse cx="330" cy="420" rx="45" ry="22" fill="#FFD700"/>
+            `,
+            'blocked-coral': `
+                <ellipse cx="300" cy="240" rx="70" ry="90" fill="#7EC8E3"/>
+                <rect x="270" y="210" width="60" height="60" rx="10" fill="#FFA07A" opacity="0.7"/>
+                <path d="M 290 230 L 310 250" stroke="#FF6B6B" stroke-width="3"/>
+                <text x="300" y="360" font-size="20" fill="#4A5568" text-anchor="middle">Coral Blocking Path</text>
+            `,
+            'swim-journey': `
+                <circle cx="150" cy="220" r="35" fill="#7EC8E3" opacity="0.4"/>
+                <circle cx="250" cy="200" r="40" fill="#7EC8E3" opacity="0.5"/>
+                <circle cx="350" cy="215" r="38" fill="#7EC8E3" opacity="0.4"/>
+                <circle cx="450" cy="205" r="35" fill="#7EC8E3" opacity="0.5"/>
+                <ellipse cx="200" cy="280" rx="50" ry="30" fill="#90C695" opacity="0.5"/>
+                <ellipse cx="400" cy="290" rx="55" ry="32" fill="#90C695" opacity="0.6"/>
+                <text x="300" y="380" font-size="22" fill="#4A5568" text-anchor="middle" font-weight="bold">Swimming!</text>
+            `,
+            'sea-helpers': `
+                <circle cx="200" cy="180" r="48" fill="#FFEAA7"/>
+                <ellipse cx="200" cy="260" rx="45" ry="70" fill="#7EC8E3"/>
+                <circle cx="300" cy="180" r="48" fill="#FFB6C1"/>
+                <ellipse cx="300" cy="260" rx="45" ry="70" fill="#90C695"/>
+                <circle cx="400" cy="180" r="48" fill="#DDA0DD"/>
+                <ellipse cx="400" cy="260" rx="45" ry="70" fill="#A8CAE1"/>
+                <circle cx="150" cy="300" r="20" fill="#7EC8E3" opacity="0.3"/>
+                <circle cx="450" cy="310" r="22" fill="#7EC8E3" opacity="0.4"/>
+                <text x="300" y="380" font-size="24" fill="#4A5568" text-anchor="middle" font-weight="bold">Sea Helpers!</text>
+            `,
+            'coral-removal': `
+                <ellipse cx="300" cy="240" rx="70" ry="90" fill="#7EC8E3"/>
+                <rect x="270" y="210" width="60" height="60" rx="10" fill="#90C695" opacity="0.5"/>
+                <circle cx="300" cy="240" r="15" fill="#FFD700"/>
+                <text x="300" y="360" font-size="20" fill="#4A5568" text-anchor="middle">Clearing Coral!</text>
+            `,
+            'bubble-sleep': `
+                <circle cx="300" cy="230" r="130" fill="#7EC8E3" opacity="0.3"/>
+                <circle cx="300" cy="210" r="48" fill="#FFEAA7"/>
+                <path d="M 280 200 Q 285 205 290 200" fill="#4A5568"/>
+                <path d="M 310 200 Q 315 205 320 200" fill="#4A5568"/>
+                <circle cx="220" cy="180" r="18" fill="#A8CAE1" opacity="0.5"/>
+                <circle cx="370" cy="190" r="22" fill="#A8CAE1" opacity="0.4"/>
+                <circle cx="250" cy="280" r="15" fill="#A8CAE1" opacity="0.6"/>
+                <text x="300" y="390" font-size="22" fill="#4A5568" text-anchor="middle" font-weight="bold">Bubble Rest!</text>
+            `,
+            'ocean-victory': `
+                <circle cx="300" cy="195" r="60" fill="#FFEAA7"/>
+                <circle cx="280" cy="185" r="10" fill="#4A5568"/>
+                <circle cx="320" cy="185" r="10" fill="#4A5568"/>
+                <path d="M 270 215 Q 300 235 330 215" stroke="#4A5568" stroke-width="4" fill="none"/>
+                <ellipse cx="300" cy="285" rx="70" ry="90" fill="#7EC8E3"/>
+                <circle cx="200" cy="150" r="25" fill="#FFD700" opacity="0.5"/>
+                <circle cx="400" cy="160" r="28" fill="#FFD700" opacity="0.6"/>
+                <circle cx="250" cy="340" r="20" fill="#90C695" opacity="0.4"/>
+                <circle cx="350" cy="350" r="22" fill="#90C695" opacity="0.5"/>
+                <text x="300" y="420" font-size="26" fill="#4A5568" text-anchor="middle" font-weight="bold">Ocean Hero!</text>
+            `,
+            'mask-crack': `
+                <circle cx="300" cy="220" r="70" fill="#7EC8E3" opacity="0.5"/>
+                <rect x="250" y="200" width="100" height="45" rx="10" fill="#A8CAE1"/>
+                <path d="M 270 215 L 290 235" stroke="#FF6B6B" stroke-width="3"/>
+                <text x="300" y="320" font-size="20" fill="#4A5568" text-anchor="middle">Mask Cracked</text>
+            `,
+            'mask-repair': `
+                <circle cx="300" cy="220" r="70" fill="#7EC8E3" opacity="0.5"/>
+                <rect x="250" y="200" width="100" height="45" rx="10" fill="#90C695"/>
+                <circle cx="280" cy="215" r="8" fill="#FFD700"/>
+                <circle cx="320" cy="215" r="8" fill="#FFD700"/>
+                <text x="300" y="320" font-size="20" fill="#4A5568" text-anchor="middle">Mask Perfect!</text>
+            `,
+            'debris-stuck': `
+                <ellipse cx="300" cy="240" rx="70" ry="85" fill="#7EC8E3"/>
+                <polygon points="280,230 320,230 300,270" fill="#FF6B6B" opacity="0.7"/>
+                <path d="M 290 240 L 310 260" stroke="#4A5568" stroke-width="3"/>
+                <text x="300" y="350" font-size="20" fill="#4A5568" text-anchor="middle">Debris Stuck</text>
+            `,
+            'debris-removal': `
+                <ellipse cx="300" cy="240" rx="70" ry="85" fill="#7EC8E3"/>
+                <circle cx="300" cy="240" r="25" fill="#90C695"/>
+                <text x="300" y="248" font-size="26" fill="#4A5568" text-anchor="middle">✓</text>
+                <circle cx="260" cy="210" r="10" fill="#FFD700" opacity="0.5"/>
+                <circle cx="340" cy="270" r="12" fill="#FFD700" opacity="0.6"/>
+                <text x="300" y="350" font-size="20" fill="#4A5568" text-anchor="middle">All Clear!</text>
+            `,
+
+            // DINOSAUR THEME
+            'baby-dino': `
+                <!-- Prehistoric background -->
+                <ellipse cx="100" cy="350" rx="80" ry="30" fill="#90C695" opacity="0.2"/>
+                <ellipse cx="500" cy="360" rx="70" ry="25" fill="#DDA0DD" opacity="0.2"/>
+
+                <!-- Dino body -->
+                <ellipse cx="330" cy="300" rx="100" ry="80" fill="#90C695"/>
+                <ellipse cx="330" cy="300" rx="85" ry="70" fill="#A8D6B0"/>
+
+                <!-- Tail -->
+                <path d="M 410 300 Q 480 280 520 300 Q 490 310 430 310 Z" fill="#90C695">
+                    <animateTransform attributeName="transform" type="rotate" values="0 410 300; 5 410 300; 0 410 300" dur="2s" repeatCount="indefinite"/>
+                </path>
+
+                <!-- Back spikes -->
+                <polygon points="300,250 310,220 320,250" fill="#7EB68E"/>
+                <polygon points="330,240 340,210 350,240" fill="#7EB68E"/>
+                <polygon points="360,250 370,220 380,250" fill="#7EB68E"/>
+
+                <!-- Legs -->
+                <ellipse cx="290" cy="360" rx="32" ry="48" fill="#90C695"/>
+                <ellipse cx="350" cy="365" rx="32" ry="48" fill="#90C695"/>
+                <ellipse cx="290" cy="395" rx="35" ry="18" fill="#7EB68E"/>
+                <ellipse cx="350" cy="400" rx="35" ry="18" fill="#7EB68E"/>
+
+                <!-- Neck and head -->
+                <ellipse cx="265" cy="260" rx="35" ry="70" fill="#90C695" transform="rotate(-25 265 260)"/>
+                <circle cx="235" cy="200" r="65" fill="#90C695"/>
+                <circle cx="235" cy="200" r="55" fill="#A8D6B0"/>
+
+                <!-- Face -->
+                <circle cx="220" cy="185" r="14" fill="#4A5568"/>
+                <circle cx="223" cy="182" r="5" fill="#FFFFFF"/>
+                <ellipse cx="205" cy="215" rx="25" ry="20" fill="#FFEAA7"/>
+
+                <!-- Smile -->
+                <path d="M 210 220 Q 230 240 250 220" stroke="#4A5568" stroke-width="4" fill="none" stroke-linecap="round"/>
+
+                <!-- Small arms -->
+                <ellipse cx="275" cy="290" rx="15" ry="35" fill="#90C695" transform="rotate(-30 275 290)"/>
+            `,
+            'dino-problem': `
+                <ellipse cx="300" cy="240" rx="85" ry="65" fill="#90C695"/>
+                <rect x="260" y="220" width="80" height="50" rx="10" fill="#FFA07A" opacity="0.6"/>
+                <circle cx="280" cy="235" r="8" fill="#FF6B6B"/>
+                <circle cx="320" cy="245" r="8" fill="#FF6B6B"/>
+                <text x="300" y="340" font-size="20" fill="#4A5568" text-anchor="middle">Roar Box Problem</text>
+            `,
+            'dino-journey': `
+                <ellipse cx="150" cy="260" rx="60" ry="45" fill="#90C695" opacity="0.5"/>
+                <ellipse cx="280" cy="250" rx="65" ry="48" fill="#90C695" opacity="0.6"/>
+                <ellipse cx="420" cy="265" rx="60" ry="46" fill="#90C695" opacity="0.5"/>
+                <circle cx="200" cy="200" r="30" fill="#DDA0DD" opacity="0.4"/>
+                <circle cx="350" cy="190" r="35" fill="#DDA0DD" opacity="0.5"/>
+                <text x="300" y="370" font-size="22" fill="#4A5568" text-anchor="middle" font-weight="bold">To Dino Den!</text>
+            `,
+            'dino-docs': `
+                <ellipse cx="200" cy="260" rx="70" ry="55" fill="#90C695"/>
+                <circle cx="180" cy="200" r="48" fill="#FFEAA7"/>
+                <ellipse cx="400" cy="265" rx="72" ry="56" fill="#90C695"/>
+                <circle cx="380" cy="205" r="48" fill="#FFB6C1"/>
+                <text x="300" y="370" font-size="24" fill="#4A5568" text-anchor="middle" font-weight="bold">Dino Doctors!</text>
+            `,
+            'dino-fix': `
+                <ellipse cx="300" cy="240" rx="85" ry="65" fill="#90C695"/>
+                <rect x="260" y="220" width="80" height="50" rx="10" fill="#FFD700" opacity="0.5"/>
+                <circle cx="300" cy="245" r="15" fill="#FFD700"/>
+                <text x="300" y="340" font-size="20" fill="#4A5568" text-anchor="middle">Fixing Roar!</text>
+            `,
+            'dino-sleep': `
+                <ellipse cx="300" cy="260" rx="140" ry="90" fill="#90C695" opacity="0.3"/>
+                <ellipse cx="300" cy="250" rx="80" ry="60" fill="#90C695"/>
+                <circle cx="270" cy="230" r="45" fill="#FFEAA7"/>
+                <path d="M 255 225 Q 260 230 265 225" fill="#4A5568"/>
+                <circle cx="200" cy="190" r="15" fill="#FFD700" opacity="0.5"/>
+                <circle cx="380" cy="200" r="18" fill="#FFD700" opacity="0.6"/>
+                <text x="300" y="380" font-size="22" fill="#4A5568" text-anchor="middle" font-weight="bold">Nest Rest!</text>
+            `,
+            'dino-victory': `
+                <ellipse cx="320" cy="280" rx="90" ry="70" fill="#90C695"/>
+                <circle cx="250" cy="200" r="60" fill="#FFEAA7"/>
+                <circle cx="240" cy="190" r="10" fill="#4A5568"/>
+                <path d="M 220 220 Q 250 245 280 220" stroke="#4A5568" stroke-width="4" fill="none"/>
+                <polygon points="220,150 240,180 200,175" fill="#FFD700"/>
+                <polygon points="280,145 300,175 260,170" fill="#FFD700"/>
+                <circle cx="400" cy="320" r="25" fill="#FFD700" opacity="0.5"/>
+                <text x="300" y="420" font-size="26" fill="#4A5568" text-anchor="middle" font-weight="bold">Mighty Dino!</text>
+            `,
+            'dino-teeth': `
+                <ellipse cx="300" cy="240" rx="80" ry="60" fill="#90C695"/>
+                <rect x="265" y="225" width="70" height="40" rx="8" fill="#FFEAA7"/>
+                <polygon points="275,250 285,265 270,265" fill="#4A5568"/>
+                <polygon points="305,250 315,265 300,265" fill="#4A5568"/>
+                <text x="300" y="330" font-size="20" fill="#4A5568" text-anchor="middle">Teeth Check</text>
+            `,
+            'teeth-fix': `
+                <ellipse cx="300" cy="240" rx="80" ry="60" fill="#90C695"/>
+                <rect x="265" y="225" width="70" height="40" rx="8" fill="#FFEAA7"/>
+                <polygon points="275,250 285,265 270,265" fill="#FFD700"/>
+                <polygon points="305,250 315,265 300,265" fill="#FFD700"/>
+                <circle cx="300" cy="240" r="10" fill="#FFD700"/>
+                <text x="300" y="330" font-size="20" fill="#4A5568" text-anchor="middle">Strong Teeth!</text>
+            `,
+            'thorn-stuck': `
+                <ellipse cx="300" cy="250" rx="85" ry="65" fill="#90C695"/>
+                <polygon points="320,230 325,260 315,255" fill="#FF6B6B"/>
+                <path d="M 318 245 L 328 245" stroke="#4A5568" stroke-width="2"/>
+                <text x="300" y="340" font-size="20" fill="#4A5568" text-anchor="middle">Thorn Stuck</text>
+            `,
+            'thorn-removal': `
+                <ellipse cx="300" cy="250" rx="85" ry="65" fill="#90C695"/>
+                <circle cx="320" cy="245" r="20" fill="#90C695"/>
+                <text x="320" y="253" font-size="22" fill="#4A5568" text-anchor="middle">✓</text>
+                <circle cx="350" cy="230" r="10" fill="#FFD700" opacity="0.6"/>
+                <text x="300" y="340" font-size="20" fill="#4A5568" text-anchor="middle">Thorn Out!</text>
+            `,
+
+            // SAFARI THEME
+            'safari-kid': `
+                <!-- Safari background -->
+                <ellipse cx="120" cy="360" rx="70" ry="25" fill="#FFEAA7" opacity="0.3"/>
+                <ellipse cx="480" cy="370" rx="65" ry="22" fill="#DDA0DD" opacity="0.2"/>
+                <circle cx="100" cy="100" r="40" fill="#FFD700" opacity="0.2"/>
+
+                <!-- Explorer body with safari vest -->
+                <ellipse cx="300" cy="300" rx="72" ry="92" fill="#FFEAA7"/>
+                <rect x="250" y="265" width="100" height="70" rx="8" fill="#DDA0DD"/>
+
+                <!-- Pockets on vest -->
+                <rect x="265" y="295" width="25" height="30" rx="3" fill="#C4B5D6"/>
+                <rect x="310" y="295" width="25" height="30" rx="3" fill="#C4B5D6"/>
+
+                <!-- Arms -->
+                <ellipse cx="235" cy="295" rx="26" ry="68" fill="#FFEAA7" transform="rotate(-8 235 295)"/>
+                <ellipse cx="365" cy="295" rx="26" ry="68" fill="#FFEAA7" transform="rotate(8 365 295)">
+                    <animateTransform attributeName="transform" type="rotate" values="8 365 295; 12 365 295; 8 365 295" dur="2s" repeatCount="indefinite"/>
+                </ellipse>
+
+                <!-- Binoculars in hand -->
+                <rect x="350" y="350" width="35" height="20" rx="8" fill="#4A5568"/>
+                <circle cx="360" cy="360" r="7" fill="#7EC8E3"/>
+                <circle cx="375" cy="360" r="7" fill="#7EC8E3"/>
+
+                <!-- Head -->
+                <circle cx="300" cy="180" r="62" fill="#FFEAA7"/>
+                <circle cx="278" cy="170" r="11" fill="#4A5568"/>
+                <circle cx="322" cy="170" r="11" fill="#4A5568"/>
+                <circle cx="281" cy="167" r="4" fill="#FFFFFF"/>
+                <circle cx="325" cy="167" r="4" fill="#FFFFFF"/>
+                <path d="M 278 200 Q 300 213 322 200" stroke="#4A5568" stroke-width="4" fill="none" stroke-linecap="round"/>
+
+                <!-- Safari hat -->
+                <ellipse cx="300" cy="125" rx="75" ry="15" fill="#DDA0DD"/>
+                <ellipse cx="300" cy="125" rx="65" ry="12" fill="#C4B5D6"/>
+                <ellipse cx="300" cy="115" rx="50" ry="25" fill="#DDA0DD"/>
+                <rect x="285" y="95" width="30" height="20" rx="8" fill="#C4B5D6"/>
+
+                <!-- Legs -->
+                <ellipse cx="270" cy="380" rx="30" ry="50" fill="#7EC8E3"/>
+                <ellipse cx="330" cy="380" rx="30" ry="50" fill="#7EC8E3"/>
+
+                <!-- Boots -->
+                <rect x="250" y="410" width="40" height="22" rx="8" fill="#8B6F47"/>
+                <rect x="310" y="410" width="40" height="22" rx="8" fill="#8B6F47"/>
+            `,
+            'whistle-problem': `
+                <ellipse cx="300" cy="230" rx="50" ry="70" fill="#FFEAA7"/>
+                <rect x="275" y="210" width="50" height="30" rx="8" fill="#FFA07A"/>
+                <circle cx="290" cy="220" r="5" fill="#FF6B6B"/>
+                <circle cx="310" cy="225" r="5" fill="#FF6B6B"/>
+                <text x="300" y="330" font-size="20" fill="#4A5568" text-anchor="middle">Whistle Stuck</text>
+            `,
+            'safari-trek': `
+                <circle cx="150" cy="250" r="35" fill="#FFEAA7" opacity="0.5"/>
+                <circle cx="250" cy="240" r="38" fill="#FFEAA7" opacity="0.6"/>
+                <circle cx="350" cy="245" r="36" fill="#FFEAA7" opacity="0.5"/>
+                <circle cx="450" cy="250" r="35" fill="#FFEAA7" opacity="0.6"/>
+                <ellipse cx="200" cy="310" rx="40" ry="25" fill="#90C695" opacity="0.4"/>
+                <ellipse cx="400" cy="315" rx="45" ry="28" fill="#90C695" opacity="0.5"/>
+                <text x="300" y="380" font-size="22" fill="#4A5568" text-anchor="middle" font-weight="bold">Trekking!</text>
+            `,
+            'safari-helpers': `
+                <circle cx="200" cy="180" r="48" fill="#FFEAA7"/>
+                <ellipse cx="200" cy="260" rx="45" ry="70" fill="#FFEAA7"/>
+                <circle cx="300" cy="180" r="48" fill="#FFB6C1"/>
+                <ellipse cx="300" cy="260" rx="45" ry="70" fill="#DDA0DD"/>
+                <circle cx="400" cy="180" r="48" fill="#DDA0DD"/>
+                <ellipse cx="400" cy="260" rx="45" ry="70" fill="#90C695"/>
+                <text x="300" y="380" font-size="24" fill="#4A5568" text-anchor="middle" font-weight="bold">Camp Helpers!</text>
+            `,
+            'safari-fix': `
+                <ellipse cx="300" cy="230" rx="50" ry="70" fill="#FFEAA7"/>
+                <rect x="275" y="210" width="50" height="30" rx="8" fill="#90C695"/>
+                <circle cx="300" cy="225" r="10" fill="#FFD700"/>
+                <text x="300" y="330" font-size="20" fill="#4A5568" text-anchor="middle">Whistle Fixed!</text>
+            `,
+            'tent-sleep': `
+                <polygon points="200,200 300,150 400,200 380,280 220,280" fill="#DDA0DD" opacity="0.6"/>
+                <circle cx="300" cy="240" r="45" fill="#FFEAA7"/>
+                <path d="M 280 230 Q 285 235 290 230" fill="#4A5568"/>
+                <path d="M 310 230 Q 315 235 320 230" fill="#4A5568"/>
+                <circle cx="240" cy="180" r="12" fill="#FFD700" opacity="0.5"/>
+                <circle cx="360" cy="190" r="14" fill="#FFD700" opacity="0.6"/>
+                <text x="300" y="350" font-size="22" fill="#4A5568" text-anchor="middle" font-weight="bold">Tent Rest!</text>
+            `,
+            'safari-victory': `
+                <circle cx="300" cy="195" r="60" fill="#FFEAA7"/>
+                <circle cx="280" cy="185" r="10" fill="#4A5568"/>
+                <circle cx="320" cy="185" r="10" fill="#4A5568"/>
+                <path d="M 270 215 Q 300 235 330 215" stroke="#4A5568" stroke-width="4" fill="none"/>
+                <ellipse cx="300" cy="285" rx="70" ry="90" fill="#FFEAA7"/>
+                <rect x="260" y="150" width="80" height="32" rx="5" fill="#FFD700"/>
+                <circle cx="200" cy="300" r="25" fill="#90C695" opacity="0.5"/>
+                <circle cx="400" cy="310" r="28" fill="#90C695" opacity="0.6"/>
+                <text x="300" y="420" font-size="26" fill="#4A5568" text-anchor="middle" font-weight="bold">Safari Hero!</text>
+            `,
+            'gear-problem': `
+                <rect x="220" y="200" width="160" height="80" rx="15" fill="#FFEAA7"/>
+                <circle cx="270" cy="240" r="20" fill="#FFA07A"/>
+                <circle cx="330" cy="240" r="20" fill="#FFA07A"/>
+                <path d="M 285 225 L 315 255" stroke="#FF6B6B" stroke-width="3"/>
+                <text x="300" y="320" font-size="20" fill="#4A5568" text-anchor="middle">Gear Broken</text>
+            `,
+            'gear-fix': `
+                <rect x="220" y="200" width="160" height="80" rx="15" fill="#90C695"/>
+                <circle cx="270" cy="240" r="20" fill="#FFD700"/>
+                <circle cx="330" cy="240" r="20" fill="#FFD700"/>
+                <text x="300" y="248" font-size="24" fill="#4A5568" text-anchor="middle">✓</text>
+                <text x="300" y="320" font-size="20" fill="#4A5568" text-anchor="middle">Gear Fixed!</text>
+            `,
+            'splinter-stuck': `
+                <ellipse cx="300" cy="240" rx="65" ry="80" fill="#FFEAA7"/>
+                <polygon points="315,225 320,250 310,245" fill="#FF6B6B"/>
+                <text x="300" y="340" font-size="20" fill="#4A5568" text-anchor="middle">Splinter Stuck</text>
+            `,
+            'splinter-removal': `
+                <ellipse cx="300" cy="240" rx="65" ry="80" fill="#FFEAA7"/>
+                <circle cx="315" cy="235" r="18" fill="#90C695"/>
+                <text x="315" y="243" font-size="20" fill="#4A5568" text-anchor="middle">✓</text>
+                <circle cx="340" cy="220" r="10" fill="#FFD700" opacity="0.6"/>
+                <text x="300" y="340" font-size="20" fill="#4A5568" text-anchor="middle">Splinter Out!</text>
+            `,
+
+            // INTERACTIVE SCENES - Generic versions that work for all themes
+            'collect-supplies': `
+                <defs>
+                    <radialGradient id="glow">
+                        <stop offset="0%" stop-color="#FFD700" stop-opacity="1"/>
+                        <stop offset="100%" stop-color="#FFD700" stop-opacity="0"/>
+                    </radialGradient>
+                </defs>
+                <circle cx="150" cy="200" r="60" fill="url(#glow)" opacity="0.3"/>
+                <circle cx="300" cy="180" r="60" fill="url(#glow)" opacity="0.3"/>
+                <circle cx="450" cy="210" r="60" fill="url(#glow)" opacity="0.3"/>
+                <text x="150" y="210" font-size="50" text-anchor="middle">⭐</text>
+                <text x="300" y="190" font-size="50" text-anchor="middle">💎</text>
+                <text x="450" y="220" font-size="50" text-anchor="middle">✨</text>
+                <text x="300" y="350" font-size="24" fill="#4A5568" text-anchor="middle" font-weight="bold">Click Each One!</text>
+            `,
+            'collect-badges': `
+                <circle cx="150" cy="200" r="60" fill="#FFD700" opacity="0.3"/>
+                <circle cx="300" cy="180" r="60" fill="#FFD700" opacity="0.3"/>
+                <circle cx="450" cy="210" r="60" fill="#FFD700" opacity="0.3"/>
+                <circle cx="150" cy="200" r="35" fill="#FFD700"/>
+                <circle cx="300" cy="180" r="35" fill="#FFA07A"/>
+                <circle cx="450" cy="210" r="35" fill="#90C695"/>
+                <text x="300" y="350" font-size="24" fill="#4A5568" text-anchor="middle" font-weight="bold">Collect Badges!</text>
+            `,
+            'collect-treasures': `
+                <polygon points="150,170 180,230 120,230" fill="#FFD700"/>
+                <polygon points="300,150 330,210 270,210" fill="#DDA0DD"/>
+                <polygon points="450,180 480,240 420,240" fill="#7EC8E3"/>
+                <circle cx="150" cy="200" r="10" fill="#FF6B9D"/>
+                <circle cx="300" cy="180" r="10" fill="#FF6B9D"/>
+                <circle cx="450" cy="210" r="10" fill="#FF6B9D"/>
+                <text x="300" y="350" font-size="24" fill="#4A5568" text-anchor="middle" font-weight="bold">Collect Treasures!</text>
+            `,
+            'collect-eggs': `
+                <ellipse cx="150" cy="220" rx="40" ry="50" fill="#90C695" opacity="0.7"/>
+                <ellipse cx="300" cy="200" rx="40" ry="50" fill="#FFEAA7" opacity="0.7"/>
+                <ellipse cx="450" cy="230" rx="40" ry="50" fill="#DDA0DD" opacity="0.7"/>
+                <ellipse cx="150" cy="220" rx="30" ry="40" fill="#7EC8E3"/>
+                <ellipse cx="300" cy="200" rx="30" ry="40" fill="#FFD700"/>
+                <ellipse cx="450" cy="230" rx="30" ry="40" fill="#FFA07A"/>
+                <text x="300" y="350" font-size="24" fill="#4A5568" text-anchor="middle" font-weight="bold">Collect Dino Eggs!</text>
+            `,
+            'collect-shells': `
+                <path d="M 150 200 Q 130 220 150 240 Q 170 220 150 200 Z" fill="#FFB6C1"/>
+                <path d="M 300 180 Q 280 200 300 220 Q 320 200 300 180 Z" fill="#7EC8E3"/>
+                <path d="M 450 210 Q 430 230 450 250 Q 470 230 450 210 Z" fill="#90C695"/>
+                <circle cx="150" cy="220" r="8" fill="#FFD700"/>
+                <circle cx="300" cy="200" r="8" fill="#FFD700"/>
+                <circle cx="450" cy="230" r="8" fill="#FFD700"/>
+                <text x="300" y="350" font-size="24" fill="#4A5568" text-anchor="middle" font-weight="bold">Collect Shells!</text>
+            `,
+            countdown: `
+                <circle cx="300" cy="225" r="120" fill="#7EC8E3" opacity="0.2"/>
+                <circle cx="300" cy="225" r="100" fill="#90C695" opacity="0.3"/>
+                <circle cx="300" cy="225" r="80" fill="#FFD700" opacity="0.4"/>
+                <text x="300" y="250" font-size="80" fill="#4A5568" text-anchor="middle" font-weight="900">5</text>
+                <text x="300" y="350" font-size="22" fill="#4A5568" text-anchor="middle" font-weight="bold">Get Ready!</text>
+            `,
+            breathing: `
+                <defs>
+                    <radialGradient id="breathGlow">
+                        <stop offset="0%" stop-color="#90C695" stop-opacity="0.8"/>
+                        <stop offset="50%" stop-color="#7EC8E3" stop-opacity="0.4"/>
+                        <stop offset="100%" stop-color="#7EC8E3" stop-opacity="0"/>
+                    </radialGradient>
+                </defs>
+                <circle cx="300" cy="225" r="150" fill="url(#breathGlow)" opacity="0.5"/>
+                <circle cx="300" cy="225" r="100" fill="#7EC8E3" opacity="0.6"/>
+                <circle cx="300" cy="225" r="60" fill="#90C695"/>
+                <text x="300" y="235" font-size="26" fill="white" text-anchor="middle" font-weight="bold">Breathe</text>
+                <circle cx="250" cy="180" r="8" fill="#FFD700" opacity="0.7">
+                    <animate attributeName="r" values="8;12;8" dur="2s" repeatCount="indefinite"/>
+                </circle>
+                <circle cx="350" cy="270" r="10" fill="#FFD700" opacity="0.6">
+                    <animate attributeName="r" values="10;15;10" dur="2.5s" repeatCount="indefinite"/>
+                </circle>
+                <text x="300" y="370" font-size="20" fill="#4A5568" text-anchor="middle" font-weight="bold">Click to Breathe In & Out</text>
+            `,
+            examination: `
+                <rect x="200" y="180" width="200" height="120" rx="20" fill="#E8F4F8"/>
+                <circle cx="300" cy="240" r="35" fill="#7EC8E3"/>
+                <path d="M 285 240 L 295 250 L 315 230" stroke="white" stroke-width="5" fill="none"/>
+                <circle cx="260" cy="210" r="10" fill="#90C695"/>
+                <circle cx="340" cy="210" r="10" fill="#90C695"/>
+                <text x="300" y="340" font-size="20" fill="#4A5568" text-anchor="middle">Looking carefully...</text>
+            `
+        };
+
+        // Add sparkle decoration to any SVG
+        function addSparkles(baseSvg) {
+            const sparkles = `
+                <circle cx="100" cy="100" r="3" fill="#FFD700" opacity="0.8">
+                    <animate attributeName="opacity" values="0.3;1;0.3" dur="2s" repeatCount="indefinite"/>
+                </circle>
+                <circle cx="500" cy="120" r="3" fill="#FFD700" opacity="0.7">
+                    <animate attributeName="opacity" values="0.5;1;0.5" dur="2.3s" repeatCount="indefinite"/>
+                </circle>
+                <circle cx="150" cy="350" r="3" fill="#FFD700" opacity="0.9">
+                    <animate attributeName="opacity" values="0.4;1;0.4" dur="1.8s" repeatCount="indefinite"/>
+                </circle>
+                <circle cx="450" cy="370" r="3" fill="#FFD700" opacity="0.6">
+                    <animate attributeName="opacity" values="0.6;1;0.6" dur="2.5s" repeatCount="indefinite"/>
+                </circle>
+            `;
+            return baseSvg + sparkles;
+        }
+
+        // Use existing graphics as fallbacks with sparkles for missing scenes
+        Object.keys(svgGraphics).forEach(key => {
+            if (!key.includes('collect') && !key.includes('countdown') && !key.includes('breathing')) {
+                svgGraphics[key] = addSparkles(svgGraphics[key]);
+            }
+        });
+
+        function getStory() {
+            const theme = user.theme || 'space';
+            const procedure = user.surgeryType || 'tonsil';
+
+            if (procedureStories[procedure] && procedureStories[procedure][theme]) {
+                return procedureStories[procedure][theme].scenes;
+            }
+
+            // Default to tonsil + space
+            return procedureStories.tonsil.space.scenes;
+        }
+
+        const story = getStory();
+
+        function initStory() {
+            // Create floating stars background
+            createFloatingStars();
+
+            // Create progress dots
+            const progressBar = document.getElementById('progressBar');
+            story.forEach((_, i) => {
+                const dot = document.createElement('div');
+                dot.className = 'progress-dot' + (i === 0 ? ' active' : '');
+                progressBar.appendChild(dot);
+            });
+
+            // Draw hero character
+            drawHeroCharacter();
+
+            // Show first scene
+            showScene(0);
+        }
+
+        function createFloatingStars() {
+            const starsContainer = document.createElement('div');
+            starsContainer.className = 'floating-stars';
+
+            for (let i = 0; i < 30; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 100}%`;
+                star.style.animationDelay = `${Math.random() * 3}s`;
+                starsContainer.appendChild(star);
+            }
+
+            document.body.appendChild(starsContainer);
+        }
+
+        function showScene(index) {
+            if (index >= story.length) {
+                window.location.href = 'post-game-feelings.html';
+                return;
+            }
+
+            currentScene = index;
+            const scene = story[index];
+
+            // Clear previous interactive elements
+            document.querySelectorAll('.collectible, .interactive-item, .breathing-circle, .click-instruction').forEach(el => el.remove());
+
+            // Update progress
+            document.querySelectorAll('.progress-dot').forEach((dot, i) => {
+                dot.className = 'progress-dot';
+                if (i < index) dot.classList.add('done');
+                if (i === index) dot.classList.add('active');
+            });
+
+            // Update text
+            const textEl = document.getElementById('storyText');
+            textEl.textContent = scene.text;
+            textEl.classList.remove('fade-in');
+            void textEl.offsetWidth; // Trigger reflow
+            textEl.classList.add('fade-in');
+
+            // Update illustration
+            const svgEl = document.getElementById('mainIllustration');
+            svgEl.innerHTML = svgGraphics[scene.svg] || svgGraphics.astronaut;
+
+            // Hide continue button initially - each scene requires interaction first
+            const continueBtn = document.querySelector('.continue-button');
+            continueBtn.style.display = 'none';
+
+            // EVERY scene has interaction!
+            setTimeout(() => {
+                if (scene.interactive) {
+                    handleInteractive(scene.interactive);
+                } else {
+                    // Default click interaction for non-specified scenes
+                    makeCharacterClickable();
+                }
+            }, 500);
+        }
+
+        function makeCharacterClickable() {
+            const continueBtn = document.querySelector('.continue-button');
+            const container = document.querySelector('.story-container');
+
+            // Add floating animated collectibles
+            const items = ['⭐', '✨', '💫', '🌟'];
+            let collected = 0;
+            const totalItems = 4;
+
+            const instruction = document.createElement('div');
+            instruction.className = 'click-instruction';
+            instruction.innerHTML = `✨ Tap all ${totalItems} items!`;
+            instruction.style.cssText = 'position: absolute; top: 90px; left: 50%; transform: translateX(-50%); font-size: 2rem; color: #FFD700; font-weight: 900; text-shadow: 0 3px 6px rgba(0,0,0,0.4);';
+            container.appendChild(instruction);
+
+            for (let i = 0; i < totalItems; i++) {
+                const item = document.createElement('div');
+                item.className = 'collectible';
+                item.textContent = items[i];
+                item.style.fontSize = '4rem';
+                item.style.left = `${18 + i * 20}%`;
+                item.style.top = `${48 + Math.sin(i) * 12}%`;
+                item.style.cursor = 'pointer';
+                item.style.filter = 'drop-shadow(0 5px 15px rgba(255,215,0,0.5))';
+
+                item.onclick = function() {
+                    this.classList.add('collected');
+                    collected++;
+                    playCollectSound();
+
+                    instruction.textContent = `Got ${collected}/${totalItems}! Keep going!`;
+
+                    setTimeout(() => this.remove(), 600);
+
+                    if (collected === totalItems) {
+                        setTimeout(() => {
+                            instruction.textContent = '🎉 All collected! Click Continue!';
+                            continueBtn.style.display = 'block';
+                        }, 700);
+                    }
+                };
+
+                container.appendChild(item);
+            }
+        }
+
+        function handleInteractive(type) {
+            const container = document.querySelector('.story-container');
+
+            if (type === 'collect') {
+                createCollectibles();
+            } else if (type === 'click-stars') {
+                createClickableStars();
+            } else if (type === 'dress') {
+                createDressUpGame();
+            } else if (type === 'countdown') {
+                startCountdown();
+            } else if (type === 'breathe') {
+                startBreathingExercise();
+            } else if (type === 'eat') {
+                createEatingGame();
+            } else if (type === 'click-helpers') {
+                clickHelpers();
+            } else if (type === 'click-tools') {
+                clickTools();
+            } else if (type === 'trace-path') {
+                tracePath();
+            } else if (type === 'find-items') {
+                findHiddenItems();
+            }
+        }
+
+        // NEW INTERACTIVE GAMES
+        function clickHelpers() {
+            const continueBtn = document.querySelector('.continue-button');
+            let helpersClicked = 0;
+            const totalHelpers = 3;
+
+            const instruction = document.createElement('div');
+            instruction.className = 'click-instruction';
+            instruction.textContent = 'Click each helper to wave hello!';
+            instruction.style.cssText = 'position: absolute; top: 80px; font-size: 1.8rem; color: #FFD700; font-weight: 800;';
+            document.querySelector('.story-container').appendChild(instruction);
+
+            for (let i = 0; i < totalHelpers; i++) {
+                const helper = document.createElement('div');
+                helper.className = 'collectible';
+                helper.textContent = ['👨‍⚕️', '👩‍⚕️', '🧑‍⚕️'][i];
+                helper.style.fontSize = '5rem';
+                helper.style.left = `${25 + i * 25}%`;
+                helper.style.top = '55%';
+
+                helper.onclick = function() {
+                    this.style.transform = 'scale(1.3) rotate(360deg)';
+                    playCollectSound();
+                    helpersClicked++;
+
+                    setTimeout(() => this.remove(), 600);
+
+                    if (helpersClicked === totalHelpers) {
+                        setTimeout(() => {
+                            instruction.remove();
+                            continueBtn.style.display = 'block';
+                        }, 800);
+                    }
+                };
+
+                document.querySelector('.story-container').appendChild(helper);
+            }
+        }
+
+        function clickTools() {
+            const continueBtn = document.querySelector('.continue-button');
+            let toolsClicked = 0;
+            const totalTools = 4;
+
+            const instruction = document.createElement('div');
+            instruction.className = 'click-instruction';
+            instruction.textContent = 'Click each tool to see what it does!';
+            instruction.style.cssText = 'position: absolute; top: 80px; font-size: 1.8rem; color: #FFD700; font-weight: 800;';
+            document.querySelector('.story-container').appendChild(instruction);
+
+            const tools = ['🔦', '🩺', '💊', '🌡️'];
+
+            for (let i = 0; i < totalTools; i++) {
+                const tool = document.createElement('div');
+                tool.className = 'collectible';
+                tool.textContent = tools[i];
+                tool.style.fontSize = '4rem';
+                tool.style.left = `${20 + i * 18}%`;
+                tool.style.top = '58%';
+
+                tool.onclick = function() {
+                    this.style.transform = 'scale(1.5) rotate(20deg)';
+                    playCollectSound();
+                    toolsClicked++;
+
+                    setTimeout(() => {
+                        this.style.transform = 'scale(1)';
+                    }, 300);
+
+                    this.onclick = null;
+
+                    if (toolsClicked === totalTools) {
+                        setTimeout(() => {
+                            instruction.remove();
+                            continueBtn.style.display = 'block';
+                        }, 500);
+                    }
+                };
+
+                document.querySelector('.story-container').appendChild(tool);
+            }
+        }
+
+        function tracePath() {
+            const continueBtn = document.querySelector('.continue-button');
+            const container = document.querySelector('.story-container');
+
+            const instruction = document.createElement('div');
+            instruction.className = 'click-instruction';
+            instruction.textContent = 'Use arrow keys to move! ←→';
+            instruction.style.cssText = 'position: absolute; top: 80px; font-size: 1.8rem; color: #FFD700; font-weight: 800;';
+            container.appendChild(instruction);
+
+            const character = document.createElement('div');
+            character.textContent = '🚀';
+            character.style.cssText = 'position: absolute; left: 10%; top: 50%; font-size: 4rem; transition: left 0.3s;';
+            container.appendChild(character);
+
+            let position = 10;
+            const handleKeyPress = (e) => {
+                if (e.key === 'ArrowRight') {
+                    position = Math.min(position + 10, 80);
+                    character.style.left = position + '%';
+                    playCollectSound();
+
+                    if (position >= 80) {
+                        instruction.remove();
+                        continueBtn.style.display = 'block';
+                        document.removeEventListener('keydown', handleKeyPress);
+                    }
+                }
+            };
+
+            document.addEventListener('keydown', handleKeyPress);
+        }
+
+        function findHiddenItems() {
+            const continueBtn = document.querySelector('.continue-button');
+            let found = 0;
+            const totalItems = 5;
+
+            const instruction = document.createElement('div');
+            instruction.className = 'click-instruction';
+            instruction.textContent = `Find all ${totalItems} hidden stars!`;
+            instruction.style.cssText = 'position: absolute; top: 80px; font-size: 1.8rem; color: #FFD700; font-weight: 800;';
+            document.querySelector('.story-container').appendChild(instruction);
+
+            for (let i = 0; i < totalItems; i++) {
+                const item = document.createElement('div');
+                item.className = 'collectible';
+                item.textContent = '⭐';
+                item.style.fontSize = '2.5rem';
+                item.style.left = `${Math.random() * 80 + 10}%`;
+                item.style.top = `${Math.random() * 60 + 20}%`;
+                item.style.opacity = '0.6';
+
+                item.onclick = function() {
+                    this.classList.add('collected');
+                    found++;
+                    playCollectSound();
+
+                    instruction.textContent = `Found ${found}/${totalItems} stars!`;
+
+                    setTimeout(() => this.remove(), 600);
+
+                    if (found === totalItems) {
+                        setTimeout(() => {
+                            instruction.remove();
+                            continueBtn.style.display = 'block';
+                        }, 800);
+                    }
+                };
+
+                document.querySelector('.story-container').appendChild(item);
+            }
+        }
+
+        let collectedCount = 0;
+        let totalCollectibles = 5;
+
+        function createCollectibles() {
+            collectedCount = 0;
+            const container = document.querySelector('.story-container');
+            const continueBtn = document.querySelector('.continue-button');
+            const items = ['⭐', '💎', '🌟', '✨', '💫', '🎁', '🔮', '💝'];
+            totalCollectibles = 8; // More items to collect!
+
+            const instruction = document.createElement('div');
+            instruction.className = 'click-instruction';
+            instruction.textContent = `Collect all ${totalCollectibles} treasures!`;
+            instruction.style.cssText = 'position: absolute; top: 90px; left: 50%; transform: translateX(-50%); font-size: 2rem; color: #FFD700; font-weight: 900;';
+            container.appendChild(instruction);
+
+            for (let i = 0; i < totalCollectibles; i++) {
+                const collectible = document.createElement('div');
+                collectible.className = 'collectible';
+                collectible.textContent = items[i];
+                collectible.style.fontSize = '4.5rem';
+                collectible.style.left = `${10 + i * 11}%`;
+                collectible.style.top = `${45 + (i % 2 === 0 ? 0 : 15) + Math.sin(i) * 8}%`;
+                collectible.style.cursor = 'pointer';
+                collectible.style.filter = 'drop-shadow(0 6px 12px rgba(255,215,0,0.6))';
+
+                collectible.onclick = function() {
+                    this.classList.add('collected');
+                    collectedCount++;
+                    playCollectSound();
+
+                    instruction.textContent = `${collectedCount}/${totalCollectibles} collected!`;
+
+                    setTimeout(() => this.remove(), 600);
+
+                    if (collectedCount === totalCollectibles) {
+                        setTimeout(() => {
+                            instruction.textContent = '🎉 All treasures found!';
+                            continueBtn.style.display = 'block';
+                        }, 800);
+                    }
+                };
+
+                container.appendChild(collectible);
+            }
+        }
+
+        function createClickableStars() {
+            let clickCount = 0;
+            const totalClicks = 12;
+            const container = document.querySelector('.story-container');
+            const continueBtn = document.querySelector('.continue-button');
+
+            const instruction = document.createElement('div');
+            instruction.className = 'click-instruction';
+            instruction.textContent = `⭐ Catch ${totalClicks} stars!`;
+            instruction.style.cssText = 'position: absolute; top: 90px; left: 50%; transform: translateX(-50%); font-size: 2rem; color: #FFD700; font-weight: 900;';
+            container.appendChild(instruction);
+
+            function createStar() {
+                if (clickCount >= totalClicks) {
+                    instruction.textContent = '✨ All stars caught!';
+                    continueBtn.style.display = 'block';
+                    return;
+                }
+
+                const star = document.createElement('div');
+                star.textContent = ['⭐', '✨', '💫', '🌟'][Math.floor(Math.random() * 4)];
+                star.className = 'collectible';
+                star.style.fontSize = `${3 + Math.random() * 2}rem`;
+                star.style.left = `${Math.random() * 75 + 10}%`;
+                star.style.top = `${Math.random() * 50 + 30}%`;
+                star.style.cursor = 'pointer';
+                star.style.filter = 'drop-shadow(0 6px 12px rgba(255,215,0,0.6))';
+
+                star.onclick = function() {
+                    this.classList.add('collected');
+                    clickCount++;
+                    instruction.textContent = `${clickCount}/${totalClicks} stars caught!`;
+                    playCollectSound();
+                    setTimeout(() => this.remove(), 600);
+                    createStar();
+                };
+
+                container.appendChild(star);
+            }
+
+            // Start with 5 stars on screen at once
+            for (let i = 0; i < 5; i++) {
+                createStar();
+            }
+        }
+
+        function createDressUpGame() {
+            let dressedCount = 0;
+            const totalPieces = 4;
+            const container = document.querySelector('.story-container');
+            const items = ['👕', '👖', '🧤', '🎩'];
+
+            for (let i = 0; i < totalPieces; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'collectible';
+                piece.textContent = items[i];
+                piece.style.fontSize = '4rem';
+                piece.style.left = `${20 + i * 18}%`;
+                piece.style.top = `${60}%`;
+
+                piece.onclick = function() {
+                    this.classList.add('collected');
+                    dressedCount++;
+                    playCollectSound();
+
+                    setTimeout(() => this.remove(), 600);
+
+                    // All dressed! User will click Continue to advance
+                };
+
+                container.appendChild(piece);
+            }
+        }
+
+        function startCountdown() {
+            const container = document.querySelector('.story-container');
+            const countdownEl = document.createElement('div');
+            countdownEl.style.cssText = 'position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 10rem; font-weight: 900; color: #7EC8E3; text-shadow: 0 5px 20px rgba(126,200,227,0.5);';
+            container.appendChild(countdownEl);
+
+            let count = 5;
+            countdownEl.textContent = count;
+
+            const interval = setInterval(() => {
+                count--;
+                if (count > 0) {
+                    countdownEl.textContent = count;
+                    countdownEl.style.animation = 'none';
+                    void countdownEl.offsetWidth;
+                    countdownEl.style.animation = 'fade-in 0.5s';
+                } else {
+                    countdownEl.textContent = 'GO!';
+                    setTimeout(() => {
+                        countdownEl.textContent = 'Click Continue!';
+                        countdownEl.style.fontSize = '4rem';
+                    }, 1000);
+                    clearInterval(interval);
+                }
+            }, 1000);
+        }
+
+        function startBreathingExercise() {
+            const container = document.querySelector('.story-container');
+            const breathingCircle = document.createElement('div');
+            breathingCircle.className = 'breathing-circle';
+            breathingCircle.innerHTML = '<div style="font-size: 2rem; color: white; font-weight: 800;">Click to Breathe</div>';
+            container.appendChild(breathingCircle);
+
+            let breathCount = 0;
+            let isInhaling = true;
+
+            breathingCircle.onclick = function() {
+                if (isInhaling) {
+                    this.classList.add('inhale');
+                    this.classList.remove('exhale');
+                    this.innerHTML = '<div style="font-size: 2rem; color: white; font-weight: 800;">Breathe IN...</div>';
+                } else {
+                    this.classList.add('exhale');
+                    this.classList.remove('inhale');
+                    this.innerHTML = '<div style="font-size: 2rem; color: white; font-weight: 800;">Breathe OUT...</div>';
+                    breathCount++;
+                }
+
+                isInhaling = !isInhaling;
+
+                if (breathCount >= 3) {
+                    this.innerHTML = '<div style="font-size: 2rem; color: white; font-weight: 800;">Great! Click Continue!</div>';
+                    this.onclick = null;
+                }
+            };
+        }
+
+        function createEatingGame() {
+            const container = document.querySelector('.story-container');
+            const food = document.createElement('div');
+            food.className = 'interactive-item';
+            food.textContent = '🍦';
+            food.style.cssText = 'position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 8rem; cursor: pointer;';
+
+            let clicks = 0;
+            food.onclick = function() {
+                clicks++;
+                this.style.transform = `translate(-50%, -50%) scale(${1 - clicks * 0.15})`;
+                playCollectSound();
+
+                if (clicks >= 5) {
+                    this.classList.add('collected');
+                    this.onclick = null;
+                    // User will click Continue to advance
+                }
+            };
+
+            container.appendChild(food);
+        }
+
+        function playCollectSound() {
+            // Visual feedback instead of sound
+            const flash = document.createElement('div');
+            flash.style.cssText = 'position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(255,215,0,0.3); pointer-events: none; z-index: 9999;';
+            document.body.appendChild(flash);
+            setTimeout(() => flash.remove(), 100);
+        }
+
+        function nextScene() {
+            showScene(currentScene + 1);
+        }
+
+        function drawHeroCharacter() {
+            const charEl = document.getElementById('heroCharacter');
+            const themeColors = {
+                space: '#7EC8E3',
+                superhero: '#FFA07A',
+                ocean: '#90C695',
+                dinosaur: '#DDA0DD',
+                fantasy: '#FFB6C1',
+                safari: '#FFEAA7'
+            };
+
+            const color = themeColors[user.theme] || '#7EC8E3';
+
+            charEl.innerHTML = `
+                <circle cx="50" cy="35" r="25" fill="${color}"/>
+                <circle cx="42" cy="30" r="4" fill="#4A5568"/>
+                <circle cx="58" cy="30" r="4" fill="#4A5568"/>
+                <path d="M 42 40 Q 50 45 58 40" stroke="#4A5568" stroke-width="2" fill="none"/>
+                <ellipse cx="50" cy="70" rx="28" ry="35" fill="${color}"/>
+            `;
+        }
+
+        // Initialize
+        initStory();
+
+        // Keyboard support
+        document.addEventListener('keydown', (e) => {
+            const scene = story[currentScene];
+
+            // Space or Enter for next scene (if not interactive)
+            if ((e.code === 'Space' || e.code === 'Enter') && !scene?.interactive) {
+                nextScene();
+            }
+
+            // Arrow keys for interactive scenes
+            if (scene?.interactive === 'click-stars' && e.code === 'Space') {
+                // Trigger click on a random star
+                const stars = document.querySelectorAll('.collectible');
+                if (stars.length > 0) {
+                    stars[0].click();
+                }
+            }
+
+            // Enter for collect/eat games
+            if ((scene?.interactive === 'collect' || scene?.interactive === 'eat') && e.code === 'Enter') {
+                const items = document.querySelectorAll('.collectible, .interactive-item');
+                if (items.length > 0) {
+                    items[0].click();
+                }
+            }
+
+            // Arrow Right for next scene in non-interactive
+            if (e.code === 'ArrowRight' && !scene?.interactive) {
+                nextScene();
+            }
+        });
+    </script>
+</body>
+</html>
